@@ -394,6 +394,11 @@
       }
       g.strokeStyle = `rgba(255,150,80,${.95 * k})`; g.lineWidth = 1.7; g.stroke();
     }
+    if (sensePulse > .01) {   // one ring rolling outward as he notices you
+      const r = (42 + (1 - sensePulse) * 46) * Z;
+      g.beginPath(); g.arc(cx, cy, r, Math.PI * 1.1, Math.PI * 1.9);
+      g.strokeStyle = `rgba(255,150,80,${.45 * Math.min(1, sensePulse)})`; g.lineWidth = 1.2; g.stroke();
+    }
     g.restore();
   }
   function puff(x, y, away, u) {     // dust kicked up from his feet
@@ -424,7 +429,7 @@
     btn.click();
   });
   btn.addEventListener('click', () => { caught = false; pin = null; set('cheer'); cheerT = 0; hopV = -330; setPose('cheer'); SND.yay(); kick(); });
-  btn.addEventListener('pointerdown', () => { if (fine) return; set('cheer'); hopV = -330; setPose('cheer'); kick(); });
+  // (on touch he cheers on the click itself: changing anything at touch-down makes iPhones eat the first tap)
 
   function release() {   // let go quietly (you made it to the button, or pressed Escape)
     if (rope) { frags.push({ R: rope, life: 1, pinHand: true }); rope = null; }
@@ -681,7 +686,7 @@
     const sGoal = (state === 'notice' ? .55 : state === 'aim' ? .4 : 0);
     sensePulse = Math.max(0, sensePulse - dt / 1.1); senseT += dt;
     sense = ease(sense, Math.max(sGoal, sensePulse), .18);
-    if (!reduce && sense > .01) { const hc = artAt(G, HEAD[pose][0], HEAD[pose][1] + 35); drawSense(hc.x, hc.y, sense, G.Z); }
+    if (!reduce && sense > .01) { const hc = artAt(G, 140, 150); drawSense(hc.x, hc.y, sense, G.Z); }
     // dust
     dust = dust.filter(p => {
       p.life -= dt / p.t; p.vx *= .94; p.vy = p.vy * .94 + 30 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.r += dt * 6;
@@ -725,6 +730,6 @@
   // phones have no cursor to sense, so he senses you as his ledge scrolls into view
   if (!reduce) new IntersectionObserver(es => {
     if (fine || !es[0].isIntersecting || time - lastSense < 4) return;
-    lastSense = time; sensePulse = 1.4; senseT = 0; peek = 1.6; popV += .8; hopV = -120; SND.oh(); kick();
+    lastSense = time; sensePulse = 1; senseT = 0; peek = 1.6; popV += .8; hopV = -120; SND.oh(); kick();
   }, { threshold: .9 }).observe(wrap);
 })();

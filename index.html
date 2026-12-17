@@ -309,6 +309,7 @@
     background:linear-gradient(145deg,rgba(255,255,255,.26),rgba(255,255,255,.06) 40%,rgba(255,255,255,.14));border:1px solid rgba(255,255,255,.28);
     box-shadow:0 40px 60px -30px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(255,255,255,.1)}
   .face.back{transform:rotateY(180deg)}
+  .spin[data-side=f] .face.back,.spin[data-side=b] .face.front{visibility:hidden}
   .face::before{content:"";position:absolute;left:50%;top:9px;width:44px;height:7px;margin-left:-22px;border-radius:6px;background:rgba(0,0,0,.55);z-index:3}
   .photo{position:relative;height:100%;border-radius:14px;overflow:hidden;background:#222}
   .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
@@ -376,9 +377,9 @@
   .book-btn{position:relative;z-index:1;gap:12px;padding:9px 24px 9px 9px;border-radius:18px;
     font:700 17px/1 "Satoshi",sans-serif;color:#151210;background:linear-gradient(180deg,#F8F4EF,#F1EAE3);
     box-shadow:0 0 0 1px rgba(255,170,120,.55),0 10px 30px -10px rgba(254,89,0,.5);transition:box-shadow .3s ease}
-  .book-btn:hover{box-shadow:0 0 0 1px rgba(255,150,90,.85),0 12px 36px -8px rgba(254,89,0,.65)}
+  @media (hover:hover){.book-btn:hover{box-shadow:0 0 0 1px rgba(255,150,90,.85),0 12px 36px -8px rgba(254,89,0,.65)}}
   .book-btn img{width:44px;height:44px;border-radius:12px;object-fit:cover;position:relative;z-index:1;transform:rotate(-7deg);box-shadow:0 4px 10px -4px rgba(23,19,15,.45);transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
-  .book-btn:hover img{transform:rotate(4deg) scale(1.04)}
+  @media (hover:hover){.book-btn:hover img{transform:rotate(4deg) scale(1.04)}}
   .book-btn svg{width:19px;height:19px;margin-left:4px}
   .book-btn > :not(img){transition:transform .12s ease}
   .vx-on .book-btn,.vx-on .book-btn:hover{background:none;box-shadow:none}
@@ -404,7 +405,7 @@
     .nav .links{display:none}
     .nav{grid-template-columns:1fr auto}
     .hero{overflow-x:clip;margin:0 -22px;padding-left:22px;padding-right:22px}
-    .hero{grid-template-columns:1fr;padding-top:50px;padding-bottom:50px;gap:30px;width:auto}
+    .hero{grid-template-columns:1fr;padding-top:42px;padding-bottom:50px;gap:46px;width:auto}
     .nav{padding:12px 16px}
     .nav.scrolled{top:10px;padding:7px 7px 7px 9px}
     .stage{margin:0 auto;max-width:400px}
@@ -415,11 +416,23 @@
     .dark{padding:60px 22px 70px;border-radius:32px}
     .about{grid-template-columns:1fr;padding:56px 24px 30px;border-radius:32px}
     /* the badge hangs from a strap that comes in from beyond the right edge, so it never lies across the text above */
-    .badge-stage{height:auto;padding:0 0 10px;margin-top:-10px}
+    .badge-stage{height:auto;padding:0 0 110px;margin-top:-10px}
     .swing{left:205px;animation:sway-m 6s ease-in-out infinite}
     @keyframes sway-m{0%,100%{transform:rotate(38deg)}50%{transform:rotate(35deg)}}
     .strap{height:250px;margin-top:0}
     .badge{transform:rotate(-30deg);transform-origin:50% 0}
+    .badge{width:228px}
+    /* stickers: their own phone spots, in the free space around the card (positions from the stage's centre line) */
+    .badge-stage .sticker{right:auto}
+    .s-kakashi{width:72px;left:calc(50% - 146px);top:64px}
+    .s-ichigo{width:82px;left:calc(50% - 62px);top:4px}
+    .s-l{width:66px;left:calc(50% + 46px);top:560px}
+    .s-minato{width:66px;left:calc(50% - 140px);top:548px}
+    .s-cam{width:76px;left:calc(50% - 146px);top:60px}
+    .s-ball{width:66px;left:calc(50% - 56px);top:6px}
+    .s-padel{width:50px;left:calc(50% - 146px);top:330px}
+    .s-tt{width:52px;left:calc(50% - 122px);top:566px}
+    .s-make{width:92px;left:calc(50% + 6px);top:584px}
     .site-foot{border-radius:32px 32px 0 0}
     .notes .note:nth-child(n){transform:none}
     .shelf{min-height:400px}
@@ -763,7 +776,7 @@
   // ID badge: spins slowly on its own. Hover stops it and faces it to you; drag to turn it, tap to flip.
   const badge = document.getElementById('badge'), spin = document.getElementById('spin'), bStage = document.getElementById('badgeStage');
   let angle = 0, startX = 0, startAngle = 0, dragging = false, moved = 0, held = false, lastT = performance.now();
-  const setAngle = a => spin.style.setProperty('--angle', a.toFixed(2) + 'deg');
+  const setAngle = a => { spin.style.setProperty('--angle', a.toFixed(2) + 'deg'); const n = ((a % 360) + 360) % 360; spin.dataset.side = n > 90 && n < 270 ? 'b' : 'f'; };
   const isBack = () => { const n = ((angle % 360) + 360) % 360; return n > 90 && n < 270; };
   const stickers = on => { bStage.classList.toggle('show-f', on && !isBack()); bStage.classList.toggle('show-b', on && isBack()); };
   const snap = () => { spin.classList.add('snap'); angle = Math.round(angle / 180) * 180; setAngle(angle); stickers(held); };
@@ -773,8 +786,8 @@
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
-  bStage.addEventListener('pointerenter', () => { held = true; snap(); });
-  bStage.addEventListener('pointerleave', () => { held = false; dragging = false; stickers(false); spin.classList.remove('snap'); spin.style.setProperty('--rx', '0deg'); spin.style.setProperty('--ry', '0deg'); });
+  bStage.addEventListener('pointerenter', e => { if (e.pointerType === 'touch') return; held = true; snap(); });
+  bStage.addEventListener('pointerleave', e => { if (e.pointerType === 'touch') return; held = false; dragging = false; stickers(false); spin.classList.remove('snap'); spin.style.setProperty('--rx', '0deg'); spin.style.setProperty('--ry', '0deg'); });
   badge.addEventListener('pointerdown', e => { dragging = true; moved = 0; startX = e.clientX; startAngle = angle; spin.classList.remove('snap'); stickers(false); badge.setPointerCapture(e.pointerId); });
   badge.addEventListener('pointermove', e => {
     const r = badge.getBoundingClientRect();
@@ -783,7 +796,8 @@
     if (dragging) { moved = Math.max(moved, Math.abs(e.clientX - startX)); angle = startAngle + (e.clientX - startX) * 0.9; setAngle(angle); }
     else if (!reduce) { spin.style.setProperty('--ry', (x * 14).toFixed(1) + 'deg'); spin.style.setProperty('--rx', (-y * 10).toFixed(1) + 'deg'); }
   });
-  const end = () => { if (!dragging) return; dragging = false; if (moved < 6) angle += 180; snap(); };
+  const end = e => { if (!dragging) return; dragging = false; if (moved < 6) angle += 180; if (e.pointerType === 'touch') held = true; snap(); };
+  addEventListener('pointerdown', e => { if (e.pointerType === 'touch' && held && !bStage.contains(e.target)) { held = false; stickers(false); spin.classList.remove('snap'); } }, { passive: true });
   badge.addEventListener('pointerup', end);
   badge.addEventListener('pointercancel', end);
   badge.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); held = true; angle += 180; snap(); } });
@@ -1144,6 +1158,6 @@
     measure(); kick();
   })();
 </script>
-<script src="lab/spider.js?v=34"></script>
+<script src="lab/spider.js?v=36"></script>
 </body>
 </html>
