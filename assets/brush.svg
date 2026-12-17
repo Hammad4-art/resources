@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="2400" viewBox="0 0 1400 2400">
+  <defs>
+    <filter id="dry" x="-20%" y="-5%" width="140%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.06" numOctaves="2" seed="7" result="streak"/>
+      <feDisplacementMap in="SourceGraphic" in2="streak" scale="60" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.25 0.012" numOctaves="2" seed="3" result="bristle"/>
+      <feColorMatrix in="bristle" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.25" result="mask"/>
+      <feComposite in="rough" in2="mask" operator="in" result="dry"/>
+      <feGaussianBlur in="dry" stdDeviation="3"/>
+    </filter>
+  </defs>
+  <g fill="none" stroke="#17130F" stroke-linecap="round" filter="url(#dry)">
+    <path d="M1180 -40 C 1240 300, 980 520, 760 760 S 180 1180, 260 1560 S 980 2050, 1180 2440" stroke-width="150" opacity=".9"/>
+    <path d="M1260 120 C 1290 260, 1230 380, 1150 470" stroke-width="40" opacity=".6"/>
+    <path d="M120 1300 C 160 1420, 150 1520, 90 1640" stroke-width="34" opacity=".5"/>
+  </g>
+</svg>
