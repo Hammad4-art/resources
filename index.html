@@ -727,6 +727,7 @@
   <div class="links">
     <a href="#playbooks">Playbooks</a>
     <a href="#plugins">Plugins</a>
+    <a href="#articles">Articles</a>
     <a href="#about">About</a>
   </div>
   <a class="go btn btn-primary btn-sm" href="https://cal.com/hammad-mahmood/15min" target="_blank" rel="noopener" data-book>Book a call</a>
@@ -906,6 +907,62 @@
     </div>
   </section>
 
+  <style>
+  .art-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:44px}
+  .art-head .sec-head{margin-bottom:0}
+  @media (max-width:700px){.art-head{flex-direction:column;align-items:flex-start}}
+  /* latest articles: the newest one big, the next two as a list beside it, both columns the same height */
+  .art-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:stretch}
+  .art-big{display:flex;flex-direction:column;border-radius:28px;overflow:hidden;text-decoration:none;color:#fff;background:#17130F;box-shadow:0 24px 40px -30px rgba(23,19,15,.55)}
+  .art-big .cv{position:relative;flex:1;min-height:200px;overflow:hidden;background:#EFEDEA}
+  .art-big .cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+  .art-big:hover .cv img{transform:scale(1.03)}
+  .art-big .tx{padding:22px 26px 24px}
+  .art-big .new{display:inline-block;font:600 12px/1 "Poppins",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#FF9A5C}
+  .art-big h3{font:600 clamp(22px,2.3vw,28px)/1.18 "Poppins",sans-serif;letter-spacing:-.025em;margin-top:10px;color:#fff;transition:color .25s}
+  .art-big:hover h3{color:#FF9A5C}
+  .art-big p{color:#C9C0B7;font-size:16px;margin-top:8px}
+  .art-big .m{display:block;margin-top:14px;font:500 14px/1 "Satoshi",sans-serif;color:#A39C95}
+  .art-list{display:grid;grid-template-rows:1fr 1fr}
+  .art-row{display:grid;grid-template-columns:180px 1fr;gap:22px;align-items:center;padding:24px 0;text-decoration:none;border-top:1px solid var(--line)}
+  .art-row:first-child{border-top:0;padding-top:0}
+  .art-row:last-child{padding-bottom:0}
+  .art-row .cv{display:block;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#EFEDEA}
+  .art-row .cv img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+  .art-row:hover .cv img{transform:scale(1.05)}
+  .art-row h3{font:600 20px/1.25 "Poppins",sans-serif;letter-spacing:-.02em;transition:color .25s}
+  .art-row:hover h3{color:var(--orange-text)}
+  .art-row p{color:var(--body);font-size:15px;margin-top:6px}
+  .art-row .m{display:block;margin-top:10px;font:500 14px/1 "Satoshi",sans-serif;color:var(--muted)}
+  @media (max-width:900px){
+    .art-grid{grid-template-columns:1fr;gap:26px}
+    .art-big .cv{flex:none;aspect-ratio:16/10;min-height:0}
+    .art-big .tx{padding:20px 22px 22px}
+    .art-list{grid-template-rows:none}
+    .art-row{grid-template-columns:96px 1fr;gap:16px;padding:18px 0}
+    .art-row:first-child{padding-top:0}
+    .art-row h3{font-size:17px}
+    .art-row p{display:none}
+    .art-row .m{font-size:13px;margin-top:8px}
+  }
+  </style>
+  <section class="block" id="articles">
+    <div class="art-head">
+      <div class="sec-head">
+        <div class="kicker">04 · Articles</div>
+        <h2>Latest <span class="o">articles</span></h2>
+        <p>How I use new AI tools, build design systems and design products. Plain words, real steps.</p>
+      </div>
+      <a class="btn btn-light" href="/articles/">All articles <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="art-grid">
+      <a class="art-big" href="/articles/canva-ai-is-dead/"><span class="cv"><img src="/articles/canva-ai-is-dead/cora-page.jpg" alt="" loading="lazy"></span><span class="tx"><span class="new">New</span><h3>Canva AI is dead. Long live Cora</h3><p>Canva paused its big AI launch, rebuilt it and came back with Cora. What it does, with screenshots.</p><span class="m">17 December 2026 · 4 min read</span></span></a>
+      <div class="art-list">
+        <a class="art-row" href="/articles/whats-new-in-nano-banana-3/"><span class="cv"><img src="/articles/whats-new-in-nano-banana-3/cover.jpg" alt="" loading="lazy"></span><span><h3>What's new in Nano Banana 3, and how designers can use it</h3><p>Layers from any image, hex-code colours and SVG output, and my real test.</p><span class="m">17 December 2026 · 4 min read</span></span></a>
+        <a class="art-row" href="/articles/how-to-train-claude-on-your-design-system/"><span class="cv"><img src="/articles/how-to-train-claude-on-your-design-system/cover.jpg" alt="" loading="lazy"></span><span><h3>How to train Claude on your design system</h3><p>Split it in two: a DESIGN.md for the rules and a coded component library.</p><span class="m">17 December 2026 · 6 min read</span></span></a>
+      </div>
+    </div>
+  </section>
   <section class="block" id="about">
     <div class="about">
       <div>
