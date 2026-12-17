@@ -181,6 +181,10 @@
     }
     rigEl.appendChild(el); layers[k] = el;
   }
+  // browsers keep sound off until the first click on the page; on a computer, tell people once he wakes up
+  const hear = document.createElement('span'); hear.className = 'sp-hear'; hear.setAttribute('aria-hidden', 'true');
+  hear.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>Click anywhere to hear him';
+  wrap.appendChild(hear);
   wrap.appendChild(sp); wrap.classList.add('sp-on'); sp.classList.toggle('sp-touch', !fine);
   const cvs = document.createElement('canvas'); cvs.className = 'sp-web'; cvs.setAttribute('aria-hidden', 'true');
   const vig = document.createElement('div'); vig.className = 'sp-vig'; vig.setAttribute('aria-hidden', 'true');
@@ -583,7 +587,9 @@
     } else if (state !== 'pull' && state !== 'reel' && state !== 'shoot' && !caught) { offX = ease(offX, 0, .2); offY = ease(offY, 0, .2); }
     if (state !== 'pull') tension = ease(tension, 0, .2);
     wrap.classList.toggle('sp-glow', state === 'happy' || state === 'cheer');
-    if (sndBtn) sndBtn.classList.toggle('sp-snd-hint', SND.on && SND.state !== 'running' && state !== 'idle');   // nudge: one click lets him be heard
+    const locked = SND.on && SND.state !== 'running';
+    if (sndBtn) sndBtn.classList.toggle('sp-snd-hint', locked && state !== 'idle');
+    hear.classList.toggle('on', fine && locked && state !== 'idle');   // nudge: one click lets him be heard
     SND.creak(state === 'pull' ? Math.min(1, tension) : 0); SND.strain(state === 'pull' ? tension : 0);
 
     // ---- body: lean, hop, squash, all on springs ----

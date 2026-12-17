@@ -338,6 +338,9 @@
   .yrs em{font:normal 700 5.5px/1 sans-serif;letter-spacing:.18em;margin-bottom:2px}
   .yrs b{font:800 17px/1 "Poppins",sans-serif;letter-spacing:-.02em}
   .yrs small{font:700 6.5px/1 "Poppins",sans-serif;letter-spacing:.16em;margin-top:2px}
+  /* touch screens: a flat picture of the same sticker. iPhone Safari loses the live one (shadow filter + masks) inside the flipping 3D card */
+  .photo .yrs-flat{display:none;position:absolute;object-fit:contain;left:-11px;top:-8px;width:80px;height:80px;max-width:none}
+  @media (hover:none),(pointer:coarse){.yrs{filter:none}.yrs .rim,.yrs .skin{display:none}.photo .yrs-flat{display:block}}
   .badge-stage .sticker{transform:var(--from);transition:transform .55s cubic-bezier(.2,1.3,.4,1),opacity .25s ease}
   .badge-stage.show-f .sf,.badge-stage.show-b .sb{opacity:1;transform:var(--to)}
   .s-kakashi{width:80px;left:2%;top:150px;--from:translate(110px,20px) rotate(10deg) scale(.3);--to:translate(10px,-6px) rotate(-8deg)}
@@ -416,7 +419,7 @@
     .dark{padding:60px 22px 70px;border-radius:32px}
     .about{grid-template-columns:1fr;padding:56px 24px 30px;border-radius:32px}
     /* the badge hangs from a strap that comes in from beyond the right edge, so it never lies across the text above */
-    .badge-stage{height:auto;padding:0 0 110px;margin-top:-10px}
+    .badge-stage{height:auto;padding:0 0 70px;margin-top:-10px}
     .swing{left:205px;animation:sway-m 6s ease-in-out infinite}
     @keyframes sway-m{0%,100%{transform:rotate(38deg)}50%{transform:rotate(35deg)}}
     .strap{height:250px;margin-top:0}
@@ -424,15 +427,15 @@
     .badge{width:228px}
     /* stickers: their own phone spots, in the free space around the card (positions from the stage's centre line) */
     .badge-stage .sticker{right:auto}
-    .s-kakashi{width:72px;left:calc(50% - 146px);top:64px}
-    .s-ichigo{width:82px;left:calc(50% - 62px);top:4px}
-    .s-l{width:66px;left:calc(50% + 46px);top:560px}
-    .s-minato{width:66px;left:calc(50% - 140px);top:548px}
-    .s-cam{width:76px;left:calc(50% - 146px);top:60px}
-    .s-ball{width:66px;left:calc(50% - 56px);top:6px}
-    .s-padel{width:50px;left:calc(50% - 146px);top:330px}
-    .s-tt{width:52px;left:calc(50% - 122px);top:566px}
-    .s-make{width:92px;left:calc(50% + 6px);top:584px}
+    .s-kakashi{width:70px;left:calc(50% - 150px);top:160px}
+    .s-ichigo{width:76px;left:calc(50% - 48px);top:132px}
+    .s-l{width:64px;left:calc(50% + 88px);top:515px}
+    .s-minato{width:62px;left:calc(50% - 158px);top:330px}
+    .s-cam{width:72px;left:calc(50% - 150px);top:158px}
+    .s-ball{width:60px;left:calc(50% - 40px);top:146px}
+    .s-padel{width:50px;left:calc(50% - 156px);top:322px}
+    .s-tt{width:52px;left:calc(50% + 94px);top:520px}
+    .s-make{width:92px;left:calc(50% - 112px);top:548px}
     .site-foot{border-radius:32px 32px 0 0}
     .notes .note:nth-child(n){transform:none}
     .shelf{min-height:400px}
@@ -469,6 +472,9 @@
   .sp-snd.sp-snd-hint{color:#FF9A5C;border-color:rgba(254,89,0,.6);animation:spSndHint 1.4s ease-in-out infinite}
   @keyframes spSndHint{0%,100%{box-shadow:0 0 0 0 rgba(254,89,0,.45)}50%{box-shadow:0 0 0 7px rgba(254,89,0,0)}}
   @media (hover:none),(pointer:coarse){.sp-snd{display:none}}
+  .sp-hear{position:absolute;left:50%;top:calc(100% + 16px);transform:translate(-50%,4px);display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font:500 13px/1 "Satoshi",sans-serif;color:#C9C2BB;padding:7px 12px 7px 10px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease}
+  .sp-hear svg{width:15px;height:15px;color:#FF9A5C}
+  .sp-hear.on{opacity:1;transform:translate(-50%,0)}
   .sp-on.sp-glow .book-btn{box-shadow:0 0 0 1.5px rgba(255,140,70,.95),0 16px 46px -8px rgba(254,89,0,.85)}
 </style>
 </head>
@@ -692,7 +698,7 @@
                   <img src="assets/hammad-badge-laptop.jpg" alt="Hammad Mahmood working on his laptop by a rainy window" draggable="false">
                   <div class="holo"></div>
                   <div class="id"><div class="name">Hammad<br>Mahmood</div><div class="role">Senior Product Designer</div></div>
-                  <span class="yrs" aria-hidden="true"><i class="rim"></i><i class="skin"><em>★★★</em><b>6+</b><small>YEARS</small></i></span>
+                  <span class="yrs" aria-hidden="true"><i class="rim"></i><i class="skin"><em>★★★</em><b>6+</b><small>YEARS</small></i><img class="yrs-flat" src="assets/yrs-6.png" alt=""></span>
                 </div>
                 <div class="glare"></div>
               </div>
@@ -1158,6 +1164,6 @@
     measure(); kick();
   })();
 </script>
-<script src="lab/spider.js?v=36"></script>
+<script src="lab/spider.js?v=38"></script>
 </body>
 </html>
