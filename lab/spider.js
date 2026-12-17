@@ -222,7 +222,7 @@
   let drift = null, reelT = 0, reelFrom = null, pin = null, said = false, caught = false, rope = null, frags = [], splat = 0, splay = 0, corner = 0, cornerT = 0, cheerT = 0;
   let legT = 0, legAmp = 1, peek = 0, nextPeek = 0, lastSense = -99, happyK = 0, happyV = 0, sense = 0, sensePulse = 0, gruntT = 0, dust = [], dustAcc = 0;
   let zoom = 0, zoomV = 0, shake = 0, morph = 0, morphV = 0, styled = false;
-  let FW = 0, FH = 0, dpr = 1;
+  let FW = 0, FH = 0, dpr = 1, inked = true;
 
   const ease = (a, b, k) => a + (b - a) * k;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -693,11 +693,17 @@
     } else if (stage.style.transform) { stage.style.transform = ''; vig.style.opacity = 0; }
 
     // ---- the web layer ----
-    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, FW, FH);
     // spidey sense
     const sGoal = (state === 'notice' ? .55 : state === 'aim' ? .4 : 0);
     sensePulse = Math.max(0, sensePulse - dt / 1.1); senseT += dt;
     sense = ease(sense, Math.max(sGoal, sensePulse), .18);
+    // corner webs: grow in, hold, fade
+    const cGoal = state === 'happy' && cornerT < 2.2 ? 1 : 0;
+    corner = ease(corner, cGoal, cGoal ? .12 : .06);
+    // speed: the web layer covers the whole footer, so only wipe it when something is (or just was) drawn on it
+    const inkNow = (!reduce && sense > .01) || dust.length > 0 || !!rope || frags.length > 0 || corner > .01;
+    if (inkNow || inked) { g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, FW, FH); }
+    inked = inkNow;
     if (!reduce && sense > .01) { const hc = artAt(G, 140, 150); drawSense(hc.x, hc.y, sense, G.Z); }
     // dust
     dust = dust.filter(p => {
@@ -719,9 +725,6 @@
       if (fr.tail) { const e = pts[pts.length - 1]; drawSplat(e.x, e.y, Math.max(0, fr.life), time, Math.max(0, fr.life)); }
       return fr.life > 0;
     });
-    // corner webs: grow in, hold, fade
-    const cGoal = state === 'happy' && cornerT < 2.2 ? 1 : 0;
-    corner = ease(corner, cGoal, cGoal ? .12 : .06);
     if (corner > .01) {
       const B = G.btn, r = 6;
       drawCorner(B.l + r, B.t + r, 1, 1, corner, corner); drawCorner(B.r - r, B.b - r, -1, -1, corner, corner);

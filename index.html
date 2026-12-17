@@ -594,8 +594,7 @@
 
   /* ---------- footer: a design canvas ---------- */
   .site-foot{position:relative;background:var(--ink);color:#fff;border-radius:var(--r-band) var(--r-band) 0 0;margin-top:120px;padding:110px 0 30px;overflow:hidden}
-  #dots{position:absolute;inset:0;width:100%;height:100%;
-    -webkit-mask-image:radial-gradient(ellipse 70% 75% at 50% 42%,#000 20%,transparent 78%);mask-image:radial-gradient(ellipse 70% 75% at 50% 42%,#000 20%,transparent 78%)}
+  #dots{position:absolute;inset:0;width:100%;height:100%}   /* the edge fade is drawn into the dots (see the footer script) */
   .site-foot .wrap{position:relative}
   @media (hover:hover) and (pointer:fine){.site-foot,.site-foot *{cursor:none}}
   .c-you{position:absolute;left:0;top:0;opacity:0;pointer-events:none;display:flex;align-items:flex-start;gap:2px;z-index:6;transition:opacity .2s;will-change:transform}
@@ -1221,32 +1220,62 @@
   (() => {
     const foot = document.querySelector('.site-foot'), cv = document.getElementById('dots'), ctx = cv.getContext('2d'), you = document.getElementById('cYou');
     let FW, FH, dpr, vx = -999, vy = -999, cx = null, cy = null, raf = 0;
-    const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); FW = foot.clientWidth; FH = foot.clientHeight; cv.width = FW * dpr; cv.height = FH * dpr; later(); };
+    // Speed: the grid is drawn once per size. Each frame only redraws the square around the cursor (and where it was
+    // last frame), and the soft fade at the edges is worked into each dot's colour instead of a CSS mask.
+    const GAP = 26, REACH = 300, BOX = REACH + 4;
+    let COLS = 0, ROWS = 0, M = new Float32Array(0), BASE = [], lastBox = null, full = true;
+    const fade = (x, y) => { const dx = (x - .5 * FW) / (.7 * FW), dy = (y - .42 * FH) / (.75 * FH), r = Math.hypot(dx, dy); return r <= .2 ? 1 : r >= .78 ? 0 : 1 - (r - .2) / .58; };
+    const size = () => {
+      dpr = Math.min(devicePixelRatio || 1, 2); FW = foot.clientWidth; FH = foot.clientHeight; cv.width = FW * dpr; cv.height = FH * dpr;
+      COLS = Math.ceil((FW - GAP / 2) / GAP); ROWS = Math.ceil((FH - GAP / 2) / GAP); M = new Float32Array(COLS * ROWS); BASE = [];
+      for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++) { const m = fade(GAP / 2 + i * GAP, GAP / 2 + j * GAP); M[j * COLS + i] = m; BASE[j * COLS + i] = `rgba(255,255,255,${(.08 * m).toFixed(4)})`; }
+      full = true; lastBox = null; later();
+    };
     // the dots near your cursor are drawn in and sink, like a gravity well: a lit rim, a dark sunken middle, a slow twist
-    let wx = -999, wy = -999, ws = 0, t = 0, lastT = 0;
+    let wx = -999, wy = -999, ws = 0, t = 0, lastT = 0, lastPaint = 0;
+    function paint(L, T, R, B) {   // clear one rectangle and redraw every dot that touches it
+      ctx.save(); ctx.beginPath(); ctx.rect(L, T, R - L, B - T); ctx.clip(); ctx.clearRect(L, T, R - L, B - T);
+      const R2 = 2 * 95 * 95, still = reduce ? 0 : 1, live = ws > .01;
+      const i0 = Math.max(0, Math.floor((L - GAP / 2 - 3) / GAP)), i1 = Math.min(COLS - 1, Math.ceil((R - GAP / 2 + 3) / GAP));
+      const j0 = Math.max(0, Math.floor((T - GAP / 2 - 3) / GAP)), j1 = Math.min(ROWS - 1, Math.ceil((B - GAP / 2 + 3) / GAP));
+      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+        const k = j * COLS + i, m = M[k]; if (m < .004) continue;
+        const x = GAP / 2 + i * GAP, y = GAP / 2 + j * GAP;
+        let px = x, py = y, rad = 1, col = BASE[k];
+        const dx = wx - x, dy = wy - y, d2 = dx * dx + dy * dy;
+        if (live && d2 < 90000) {
+          const f = Math.exp(-d2 / R2) * ws, pull = f * .42 * still, tw = f * (.45 + .12 * Math.sin(t * 1.4)) * still;
+          const c = Math.cos(tw), s = Math.sin(tw);
+          px = x + (dx * c - dy * s) * pull; py = y + (dx * s + dy * c) * pull;
+          const rim = Math.min(1, f * (1 - f) * 4.2), sink = f * f;
+          rad = (1 + rim * .9) * (1 - .6 * sink);
+          const a = ((.08 + rim * .6) * (1 - .75 * sink) + .02) * m;
+          col = `rgba(255,${Math.round(110 + (1 - rim) * 90)},${Math.round(35 + (1 - rim) * 120)},${a.toFixed(3)})`;
+        }
+        ctx.beginPath(); ctx.arc(px, py, rad, 0, 6.283); ctx.fillStyle = col; ctx.fill();
+      }
+      ctx.restore();
+    }
     function draw(now = performance.now()) {
       raf = 0; const dt = Math.min(50, now - (lastT || now)); lastT = now; t += dt / 1000;
       const on = vx > -900;
       if (on && wx < -900) { wx = vx; wy = vy; }
       if (on) { const e = 1 - Math.exp(-dt / 70); wx += (vx - wx) * e; wy += (vy - wy) * e; }
       ws += ((on ? 1 : 0) - ws) * (1 - Math.exp(-dt / (on ? 220 : 380)));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, FW, FH);
-      const gap = 26, R2 = 2 * 95 * 95, still = reduce ? 0 : 1;
-      for (let y = gap / 2; y < FH; y += gap) for (let x = gap / 2; x < FW; x += gap) {
-        let px = x, py = y, rad = 1, col = 'rgba(255,255,255,.08)';
-        const dx = wx - x, dy = wy - y, d2 = dx * dx + dy * dy;
-        if (ws > .01 && d2 < 90000) {
-          const f = Math.exp(-d2 / R2) * ws, pull = f * .42 * still, tw = f * (.45 + .12 * Math.sin(t * 1.4)) * still;
-          const c = Math.cos(tw), s = Math.sin(tw);
-          px = x + (dx * c - dy * s) * pull; py = y + (dx * s + dy * c) * pull;
-          const rim = Math.min(1, f * (1 - f) * 4.2), sink = f * f;
-          rad = (1 + rim * .9) * (1 - .6 * sink);
-          const a = (.08 + rim * .6) * (1 - .75 * sink) + .02;
-          col = `rgba(255,${Math.round(110 + (1 - rim) * 90)},${Math.round(35 + (1 - rim) * 120)},${a.toFixed(3)})`;
-        }
-        ctx.beginPath(); ctx.arc(px, py, rad, 0, 6.283); ctx.fillStyle = col; ctx.fill();
+      const settled = on && Math.hypot(vx - wx, vy - wy) <= .3 && ws >= .99;
+      // resting cursor: only the slow twist moves, so 30 frames a second is plenty
+      if (!full && settled && now - lastPaint < 30) { raf = requestAnimationFrame(draw); return; }
+      lastPaint = now;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const box = ws > .01 ? [Math.floor(wx - BOX), Math.floor(wy - BOX), Math.ceil(wx + BOX), Math.ceil(wy + BOX)] : null;
+      if (full) { paint(0, 0, FW, FH); full = false; }
+      else if (box || lastBox) {
+        const a = box || lastBox, b = lastBox || box;
+        paint(Math.max(0, Math.min(a[0], b[0])), Math.max(0, Math.min(a[1], b[1])), Math.min(FW, Math.max(a[2], b[2])), Math.min(FH, Math.max(a[3], b[3])));
       }
-      if (on ? Math.hypot(vx - wx, vy - wy) > .3 || ws < .99 || !reduce : ws > .01) raf = requestAnimationFrame(draw);
+      lastBox = box;
+      if (on ? !settled || !reduce : ws > .01) raf = requestAnimationFrame(draw);
+      else if (lastBox) raf = requestAnimationFrame(draw);   // one last frame to put the resting grid back
     }
     const later = () => { if (!raf) { lastT = 0; raf = requestAnimationFrame(draw); } };
     placeYou = (x, y) => {
@@ -1267,6 +1296,7 @@
       if (p.x >= r.left && p.x <= r.right && p.y >= r.top && p.y <= r.bottom) bookBtnEl.click();
     });
     addEventListener('resize', size); size();
+    if (window.ResizeObserver) { let w0 = FW, h0 = FH; new ResizeObserver(() => { if (foot.clientWidth !== w0 || foot.clientHeight !== h0) { w0 = foot.clientWidth; h0 = foot.clientHeight; size(); } }).observe(foot); }
   })();
 
   // Book-a-call vortex (from the Vortex CTA handoff). The button behaves like a small gravitational object.
@@ -1475,7 +1505,7 @@
     measure(); kick();
   })();
 </script>
-<script src="lab/spider.js?v=40"></script>
+<script src="lab/spider.js?v=41"></script>
 <script>
   // scroll reveal: sections rise in as you reach them; items in a row follow one after another
   (() => {
