@@ -50,8 +50,10 @@
       })();
     }
     // browsers only allow sound after a click or key press on the page
-    const unlock = () => { if (!on) return; init(); if (ac && ac.state === 'suspended') ac.resume().catch(() => {}); };
+    // iPhone parks the sound as 'interrupted' after a call, another app's audio or switching apps, so wake it from any state but running
+    const unlock = () => { if (!on) return; init(); if (ac && ac.state !== 'running' && ac.state !== 'closed') ac.resume().catch(() => {}); };
     for (const ev of ['pointerdown', 'pointerup', 'click', 'keydown', 'touchend']) addEventListener(ev, unlock, { capture: true, passive: true });
+    addEventListener('pageshow', unlock); document.addEventListener('visibilitychange', () => { if (!document.hidden) unlock(); });
     if (on) { init(); unlock(); }   // starts straight away if the browser already allows it on this page
     const live = () => on && ac && ac.state === 'running';
     function play(n, { gain = 1, rate = 1, delay = 0 } = {}) {
@@ -426,13 +428,17 @@
     e.preventDefault(); wheelPush += Math.min(120, Math.abs(e.deltaY) + Math.abs(e.deltaX)) * .55; shake = Math.min(1, shake + .12); kick();
   }, { passive: false });
   addEventListener('keydown', e => { if (e.key === 'Escape' && state === 'pull') release(); });
-  btn.addEventListener('focus', () => { if (state === 'idle') set('happy'); kick(); });
+  // only keyboard focus lights him up: when the booking popup closes, focus goes back to the button, and that must not look pressed
+  const kbFocus = () => { try { return btn.matches(':focus-visible'); } catch (e) { return false; } };
+  btn.addEventListener('focus', () => { if (state === 'idle' && kbFocus()) set('happy'); kick(); });
   btn.addEventListener('blur', () => { if (state === 'happy' && mx === null) set('idle'); kick(); });
+  btn.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') btn.blur(); });   // a tap shouldn't leave the button looking held
   foot.addEventListener('click', e => {
     if (!caught || !pin || e.target.closest('a, button, input, textarea, select, label')) return;
     btn.click();
   });
-  btn.addEventListener('click', () => { caught = false; pin = null; set('cheer'); cheerT = 0; hopV = -330; setPose('cheer'); SND.yay(); kick(); });
+  btn.addEventListener('click', () => { caught = false; pin = null; mx = my = null; drift = null;   // the popup covers the page: forget the old cursor spot so nothing stays lit when it closes
+    set('cheer'); cheerT = 0; hopV = -330; setPose('cheer'); SND.yay(); kick(); });
   // (on touch he cheers on the click itself: changing anything at touch-down makes iPhones eat the first tap)
 
   function release() {   // let go quietly (you made it to the button, or pressed Escape)
@@ -570,7 +576,7 @@
           }
           if (!pin) { offX = ease(offX, 0, .12); offY = ease(offY, 0, .12); }   // a normal catch: the cursor glides back to your mouse
           if (!have || d > 140) { caught = false; pin = null; cooldown = 1.2; set('idle'); }
-        } else if (!(have && d === 0) && document.activeElement !== btn) set('idle');
+        } else if (!(have && d === 0) && !(document.activeElement === btn && kbFocus())) set('idle');
         break;
       case 'cheer':
         cheerT += dt; eyeGoal = { t: 0, b: 0, sl: 0 }; setPose('cheer');

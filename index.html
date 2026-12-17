@@ -542,6 +542,10 @@
     background:linear-gradient(145deg,rgba(255,255,255,.26),rgba(255,255,255,.06) 40%,rgba(255,255,255,.14));border:1px solid rgba(255,255,255,.28);
     box-shadow:0 40px 60px -30px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(255,255,255,.1)}
   .face.back{transform:rotateY(180deg)}
+  /* iPhone Safari drops the name and the 6+ on a face with no transform of its own in the 3D card; the back already has one, so give the front one too */
+  .face.front{transform:rotateY(0deg) translateZ(.1px)}
+  .face .id{-webkit-transform:translateZ(.2px);transform:translateZ(.2px)}
+  .face .yrs{-webkit-transform:translateZ(.2px) rotate(-8deg);transform:translateZ(.2px) rotate(-8deg)}
   .spin[data-side=f] .face.back,.spin[data-side=b] .face.front{visibility:hidden}
   .face::before{content:"";position:absolute;left:50%;top:9px;width:44px;height:7px;margin-left:-22px;border-radius:6px;background:rgba(0,0,0,.55);z-index:3}
   .photo{position:relative;height:100%;border-radius:14px;overflow:hidden;background:#222}
@@ -660,10 +664,10 @@
     .badge{width:228px}
     /* stickers: their own phone spots, in the free space around the card (positions from the stage's centre line) */
     .badge-stage .sticker{right:auto}
-    .s-kakashi{width:70px;left:calc(50% - 150px);top:160px}
-    .s-ichigo{width:76px;left:calc(50% - 48px);top:132px}
+    .s-kakashi{width:72px;left:calc(50% - 150px);top:512px}
+    .s-ichigo{width:76px;left:calc(50% - 40px);top:134px}
     .s-l{width:64px;left:calc(50% + 88px);top:515px}
-    .s-minato{width:62px;left:calc(50% - 158px);top:330px}
+    .s-minato{width:62px;left:calc(50% - 146px);top:176px}
     .s-cam{width:72px;left:calc(50% - 150px);top:158px}
     .s-ball{width:60px;left:calc(50% - 40px);top:146px}
     .s-padel{width:50px;left:calc(50% - 156px);top:322px}
@@ -1105,12 +1109,16 @@
         : panel.animate([{ ...z, offset: 0 }, { ...m, offset: .58 }, { ...a, offset: 1 }], { duration: 460, easing: 'cubic-bezier(.5,0,.75,.3)', fill: 'forwards' });
       return anim.finished;
     };
+    // move focus in and out of the popup only for keyboard users; after a click or tap it would leave the button looking pressed
+    let viaKeys = false;
+    addEventListener('keydown', e => { if (e.key !== 'Escape') viaKeys = true; }, true);   // Escape alone just closes it
+    addEventListener('pointerdown', () => { viaKeys = false; }, true);
     const show = from => {
       load(); opener = from;
       modal.hidden = false; document.documentElement.classList.add('bm-lock');
       requestAnimationFrame(() => modal.classList.add('open'));
       if (!reduce) genie(from, true).then(() => { anim && anim.cancel(); anim = null; }, () => {});
-      closeBtn.focus({ preventScroll: true });
+      if (viaKeys) closeBtn.focus({ preventScroll: true });
     };
     const hide = async () => {
       if (modal.hidden) return;
@@ -1118,7 +1126,8 @@
       if (!reduce) { try { await genie(opener, false); } catch (e) {} } else await new Promise(r => setTimeout(r, 200));
       modal.hidden = true; document.documentElement.classList.remove('bm-lock');
       anim && anim.cancel();
-      opener && opener.focus({ preventScroll: true });
+      if (opener && viaKeys) opener.focus({ preventScroll: true });
+      else if (document.activeElement && document.activeElement !== document.body && modal.contains(document.activeElement)) document.activeElement.blur();
     };
     document.querySelectorAll('[data-book]').forEach(a => a.addEventListener('click', e => {
       if (!window.Cal) return;   // fall back to the link
@@ -1397,6 +1406,6 @@
     measure(); kick();
   })();
 </script>
-<script src="lab/spider.js?v=38"></script>
+<script src="lab/spider.js?v=39"></script>
 </body>
 </html>
