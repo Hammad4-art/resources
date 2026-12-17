@@ -919,7 +919,10 @@
   .art-big .cv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,19,15,0) 40%,rgba(23,19,15,.6) 70%,#17130F 100%)}
   .art-big:hover .cv img{transform:scale(1.03)}
   .art-big .tx{position:relative;padding:22px 28px 26px}
-  .art-big .new{display:inline-block;font:600 12px/1 "Poppins",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#FF9A5C}
+  .art-big .new{display:inline-flex;align-items:center;gap:9px;font:600 12px/1 "Poppins",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#FF9A5C}
+  .art-big .new::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#FE5900;animation:artPing 1.8s cubic-bezier(.2,.7,.3,1) infinite}
+  @keyframes artPing{0%{box-shadow:0 0 0 0 rgba(254,89,0,.6)}80%,100%{box-shadow:0 0 0 9px rgba(254,89,0,0)}}
+  @media (prefers-reduced-motion:reduce){.art-big .new::before{animation:none}}
   .art-big h3{font:600 clamp(22px,2.3vw,28px)/1.18 "Poppins",sans-serif;letter-spacing:-.025em;margin-top:10px;color:#fff;transition:color .25s}
   .art-big:hover h3{color:#FF9A5C}
   .art-big p{color:#D8D0C8;font-size:16px;margin-top:8px}
