@@ -10,8 +10,9 @@
 <meta name="author" content="Hammad Mahmood">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#F7F7F7">
-<link rel="icon" href="assets/hammad.jpg">
-<link rel="apple-touch-icon" href="assets/hammad.jpg">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="alternate" type="text/plain" title="LLM summary" href="https://studiohammad.com/llms.txt">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Studio Hammad">
@@ -683,6 +684,9 @@
     .frame{padding:14px 16px}
     .cta-wrap{max-width:100%}
   }
+  /* scroll reveal: blocks rise in softly as they come into view. Uses translate (not transform) so hover effects keep working */
+  .rv{opacity:0;translate:0 26px;transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--rd,0s),translate .85s cubic-bezier(.2,.7,.2,1) var(--rd,0s)}
+  .rv.in{opacity:1;translate:0 0}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
   /* ---------- lab: the web-slinger on the call button ---------- */
   .cta-wrap.sp-on{margin-top:70px}
@@ -724,7 +728,6 @@
     <a href="#playbooks">Playbooks</a>
     <a href="#plugins">Plugins</a>
     <a href="#about">About</a>
-    <a href="/articles/">Articles</a>
   </div>
   <a class="go btn btn-primary btn-sm" href="https://cal.com/hammad-mahmood/15min" target="_blank" rel="noopener" data-book>Book a call</a>
 </nav>
@@ -988,7 +991,7 @@
         <a href="https://dribbble.com/Hammad_Mahmood_" target="_blank" rel="noopener" aria-label="Dribbble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8.6 2.6c4.3 5.6 6.3 11.6 7 19"/><path d="M2.2 10.6c6.2.4 12.3-.9 17.6-4.9"/><path d="M5.3 19.3c3.7-4.6 9.1-6.4 16.6-4.6"/></svg></a>
       </div>
     </div>
-    <p class="fine">© 2026 Hammad Mahmood · New resources land on Instagram first · <a href="/articles/">Read my design articles</a></p>
+    <p class="fine">© 2026 Hammad Mahmood · New resources land on Instagram first</p>
   </div>
 </footer>
 
@@ -1407,6 +1410,26 @@
     measure(); kick();
   })();
 </script>
-<script src="lab/spider.js?v=39"></script>
+<script src="lab/spider.js?v=40"></script>
+<script>
+  // scroll reveal: sections rise in as you reach them; items in a row follow one after another
+  (() => {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const sel = ['.sec-head > *', '.folders > .folder', '.feature', '.bento > .tile', '.notes > .note',
+      '.about > div:first-child > .kicker', '.about > div:first-child > h2', '.facts > li', '.ask > .hand', '.ask > h2', '.ask > p', '.frames > .frame'];
+    const els = [...document.querySelectorAll(sel.join(','))];
+    const io = new IntersectionObserver(list => {
+      for (const en of list) if (en.isIntersecting) {
+        const el = en.target; io.unobserve(el);
+        const sibs = [...el.parentElement.children].filter(x => x.classList.contains('rv') && !x.classList.contains('in'));
+        el.style.setProperty('--rd', Math.min(sibs.indexOf(el), 4) * .09 + 's');
+        el.classList.add('in');
+        // once it has arrived, hand the element back to its own hover transitions
+        setTimeout(() => { el.classList.remove('rv', 'in'); el.style.removeProperty('--rd'); }, 1400);
+      }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: .12 });
+    for (const el of els) { el.classList.add('rv'); io.observe(el); }
+  })();
+</script>
 </body>
 </html>
