@@ -299,11 +299,15 @@
     box-shadow:0 0 0 2px #E4E1DD,0 10px 20px -12px rgba(23,19,15,.55),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.5)}
   .btn-primary{isolation:isolate;overflow:hidden}
   .btn-primary svg{position:relative}
-  /* primary hover: brand orange wipes in from the left with a smooth ease, and the button lifts a touch */
+  /* primary hover: a soft orange glow rises from the bottom center, kept inside the button (overflow:hidden), and the button lifts a touch */
   .btn-primary{transition:box-shadow .45s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
-  .btn-primary::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-    background:linear-gradient(180deg,#FF6E1F,#E85300);clip-path:inset(0 100% 0 0);transition:clip-path .55s cubic-bezier(.65,0,.35,1)}
-  .btn-primary:hover::before,.btn-primary:focus-visible::before{clip-path:inset(0 0 0 0)}
+  .btn-primary::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+    background:radial-gradient(72% 110% at 50% 128%,rgba(255,122,40,.72) 0%,rgba(254,89,0,.3) 42%,rgba(254,89,0,0) 72%);
+    opacity:0;transform:translateY(45%);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+  .btn-primary::after{content:"";position:absolute;left:22%;right:22%;bottom:0;height:1px;z-index:-1;pointer-events:none;
+    background:linear-gradient(90deg,rgba(255,150,90,0),rgba(255,150,90,.75),rgba(255,150,90,0));opacity:0;transition:opacity .5s ease}
+  .btn-primary:hover::before,.btn-primary:focus-visible::before{opacity:1;transform:none}
+  .btn-primary:hover::after,.btn-primary:focus-visible::after{opacity:1}
   .btn-primary:hover{transform:translateY(-1.5px);box-shadow:0 0 0 2px #E4E1DD,0 14px 22px -12px rgba(23,19,15,.6),inset 0 1px 0 rgba(255,255,255,.25)}
   .btn-primary:hover svg.dn{transform:translateY(3px)}
   .btn-light{color:var(--ink);background:linear-gradient(180deg,#FFFFFF 0%,#F3F1EE 100%);
@@ -738,8 +742,8 @@
     <a href="#about">About</a>
   </div>
   <div class="go">
-    <a class="li-btn" href="https://www.linkedin.com/in/hammad-mahmood/" target="_blank" rel="noopener" aria-label="Hammad on LinkedIn" data-track="linkedin"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.16-.02-2.64-1.61-2.64-1.61 0-1.86 1.26-1.86 2.56v4.92h-4z"/></svg></a>
     <a class="btn btn-primary btn-sm" href="https://cal.com/hammad-mahmood/15min" target="_blank" rel="noopener" data-book data-track="book">Book a call</a>
+    <a class="li-btn" href="https://www.linkedin.com/in/hammad-mahmood/" target="_blank" rel="noopener" aria-label="Hammad on LinkedIn" data-track="linkedin"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.16-.02-2.64-1.61-2.64-1.61 0-1.86 1.26-1.86 2.56v4.92h-4z"/></svg></a>
   </div>
 </nav>
 
