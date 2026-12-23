@@ -767,6 +767,61 @@
   .sp-hear svg{width:15px;height:15px;color:#FF9A5C}
   .sp-hear.on{opacity:1;transform:translate(-50%,0)}
   .sp-on.sp-glow .book-btn{box-shadow:0 0 0 1.5px rgba(255,140,70,.95),0 16px 46px -8px rgba(254,89,0,.85)}
+
+  /* ---------- glass folders (local test, v22) ---------- */
+  .folders{gap:76px 24px}
+  .folder.g{--rise:0;padding:0;height:300px;color:var(--gt,#fff);transition:transform .5s cubic-bezier(.2,.9,.3,1.1)}
+  .folder.g:hover,.folder.g:focus-visible,.folder.g.open{transform:translateY(-4px);z-index:3}
+  .folder.g:focus-visible{outline:2px solid #fff;outline-offset:10px;border-radius:30px}
+  /* back wall of the folder */
+  .g .back{position:absolute;inset:14px 9px 16px;border-radius:26px;background:linear-gradient(180deg,var(--b1),var(--b2));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.08),0 34px 50px -26px rgba(0,0,0,.85)}
+  .g .back::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.16) 40%)}
+  /* front pane: real glass, the files behind it stay visible as soft colour */
+  .g .sheet{position:absolute;inset:52px 0 0;z-index:2;min-height:0;margin:0;padding:24px 22px 20px;border-radius:26px;box-shadow:none;
+    background:linear-gradient(168deg,var(--g1) 0%,var(--g2) 46%,var(--g3) 100%);
+    -webkit-backdrop-filter:blur(13px) saturate(1.5);backdrop-filter:blur(13px) saturate(1.5);
+    transform-origin:50% 100%;transform:perspective(900px) rotateX(0deg);transition:transform .6s cubic-bezier(.2,.9,.3,1.1)}
+  .g:hover .sheet,.g:focus-visible .sheet,.g.open .sheet{transform:perspective(900px) rotateX(-13deg)}
+  .g .sheet>*:not(.rim){position:relative}
+  .g .rim{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+  .g .rim path{fill:none;stroke-width:3}
+  .g .sheet::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(70% 60% at 22% 0%,rgba(255,255,255,.26),rgba(255,255,255,0) 70%),linear-gradient(0deg,rgba(255,255,255,.1),rgba(255,255,255,0) 22%)}
+  .g .name{font:500 14px/1 "Satoshi",sans-serif;letter-spacing:.01em}
+  .g h3{margin-top:auto}
+  .g .more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1),opacity .3s ease}
+  .g .more>span{overflow:hidden;min-height:0}
+  .g .sheet .more p{margin:0;padding-top:8px;opacity:1;font-size:15px;line-height:1.45}
+  .g:hover .more,.g:focus-visible .more,.g.open .more{grid-template-rows:1fr;opacity:1}
+  .g .foot{margin-top:0;padding-top:16px}
+  .g .arrow{background:var(--ga,rgba(255,255,255,.18));box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+  /* the files: tops peek over the glass, then they rise out of the folder */
+  .g .files{z-index:1;left:0;right:0;top:22px;width:auto;height:170px}
+  .g .file{left:50%;bottom:auto;top:0;transition:transform .65s cubic-bezier(.2,.9,.3,1.18)}
+  .g:hover .file,.g:focus-visible .file,.g.open .file{transform:var(--fan)}
+  .g .file.bk{width:102px;height:139px}
+  .g .bk.b1{--rest:translate(-104px,12px) rotate(-5deg);--fan:translate(-112px,-66px) rotate(-10deg)}
+  .g .bk.b2{--rest:translate(8px,16px) rotate(5deg);--fan:translate(12px,-74px) rotate(8deg)}
+  .g .file.ic{width:74px;height:74px;border-radius:20px}
+  .g .ic.i1{--rest:translate(-116px,10px) rotate(-7deg);--fan:translate(-124px,-44px) rotate(-13deg)}
+  .g .ic.i2{--rest:translate(-37px,14px) rotate(2deg);--fan:translate(-37px,-64px) rotate(-2deg)}
+  .g .ic.i3{--rest:translate(42px,16px) rotate(8deg);--fan:translate(50px,-44px) rotate(13deg)}
+  .g .file.rl{width:88px;height:156px;border-radius:12px}
+  .g .rl.r1{--rest:translate(-98px,12px) rotate(-5deg);--fan:translate(-104px,-66px) rotate(-10deg)}
+  .g .rl.r2{--rest:translate(12px,16px) rotate(5deg);--fan:translate(16px,-74px) rotate(8deg)}
+  .g .file.pg{width:104px;height:126px;padding:13px 12px;font-size:19px}
+  .g .file.pg::after{left:12px;right:12px;top:46px;height:60px}
+  .g .pg.p1{--rest:translate(-108px,12px) rotate(-5deg);--fan:translate(-114px,-66px) rotate(-9deg)}
+  .g .pg.p2{--rest:translate(6px,16px) rotate(5deg);--fan:translate(10px,-74px) rotate(8deg)}
+  /* same four colours as before, as tinted glass */
+  .g.f-orange{--b1:#E85A0C;--b2:#C24400;--g1:rgba(255,118,40,.5);--g2:rgba(240,94,14,.74);--g3:rgba(198,70,0,.92)}
+  .g.f-grey{--b1:#4A423B;--b2:#241F1B;--g1:rgba(120,108,98,.42);--g2:rgba(66,58,51,.66);--g3:rgba(38,33,29,.86)}
+  .g.f-peach{--b1:#F0A070;--b2:#D98A58;--g1:rgba(255,218,190,.5);--g2:rgba(255,201,163,.78);--g3:rgba(245,162,110,.94);--gt:var(--ink);--ga:rgba(23,19,15,.1)}
+  .g.f-yellow{--b1:#EFC521;--b2:#D6AB0A;--g1:rgba(255,240,150,.5);--g2:rgba(255,229,107,.8);--g3:rgba(245,203,31,.94);--gt:var(--ink);--ga:rgba(23,19,15,.1)}
+  @media (max-width:900px){.folder.g + .folder.g{margin-top:0}}
+  /* phones have no hover: the text is always there, and the folder opens as it reaches the middle of the screen */
+  @media (hover:none){.g .more{grid-template-rows:1fr;opacity:1}}
 </style>
 </head>
 <body>
@@ -821,39 +876,43 @@
       <h2>What I send designer friends when they ask</h2>
     </div>
     <div class="folders">
-      <a class="folder f-orange" href="#playbooks">
+      <a class="folder g f-orange" href="#playbooks">
+        <span class="back" aria-hidden="true"></span>
         <span class="files" aria-hidden="true"><span class="file bk b1"></span><span class="file bk film b2"></span></span>
-        <span class="tab">Playbooks</span>
         <span class="sheet">
+          <span class="name">Playbooks</span>
           <h3>Design systems and AI film</h3>
-          <p>Two step-by-step guides, every prompt included.</p>
+          <span class="more"><span><p>Two step-by-step guides, every prompt included.</p></span></span>
           <span class="foot">Free PDFs<span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </span>
       </a>
-      <a class="folder f-grey" href="#plugins">
+      <a class="folder g f-grey" href="#plugins">
+        <span class="back" aria-hidden="true"></span>
         <span class="files" aria-hidden="true"><span class="file ic i1"><img src="assets/component-audit-512.png" alt=""></span><span class="file ic i2"><img src="assets/component-spec-sheet-512.png" alt=""></span><span class="file ic i3"><img src="assets/component-json-extractor-512.png" alt=""></span></span>
-        <span class="tab">Figma plugins</span>
         <span class="sheet">
+          <span class="name">Figma plugins</span>
           <h3>Scale your design system</h3>
-          <p>3 plugins my team uses to scale and maintain our design system.</p>
+          <span class="more"><span><p>3 plugins my team uses to scale and maintain our design system.</p></span></span>
           <span class="foot">Free .zip files<span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </span>
       </a>
-      <a class="folder f-peach" href="#skills">
+      <a class="folder g f-peach" href="#skills">
+        <span class="back" aria-hidden="true"></span>
         <span class="files" aria-hidden="true"><span class="file rl r1"></span><span class="file rl r2"></span></span>
-        <span class="tab">AI skills and tools</span>
         <span class="sheet">
+          <span class="name">AI skills and tools</span>
           <h3>Rebuild the reels you love</h3>
-          <p>The Claude skill behind my latest reels.</p>
+          <span class="more"><span><p>The Claude skill behind my latest reels.</p></span></span>
           <span class="foot">Free skill<span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </span>
       </a>
-      <a class="folder f-yellow" href="#soon">
+      <a class="folder g f-yellow" href="#soon">
+        <span class="back" aria-hidden="true"></span>
         <span class="files" aria-hidden="true"><span class="file pg p1">guide.md</span><span class="file pg p2">unslop.md</span></span>
-        <span class="tab">Coming soon</span>
         <span class="sheet">
+          <span class="name">Coming soon</span>
           <h3>Guides, checklists and more skills</h3>
-          <p>What I'm building next.</p>
+          <span class="more"><span><p>What I'm building next.</p></span></span>
           <span class="foot">On my desk<span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </span>
       </a>
@@ -1623,6 +1682,31 @@
       }
     }, { rootMargin: '0px 0px -8% 0px', threshold: .12 });
     for (const el of els) { el.classList.add('rv'); io.observe(el); }
+  })();
+</script>
+<script>
+  // glass folders: cut the folder outline to the card's real size, so the curve never stretches
+  (() => {
+    const NS = 'http://www.w3.org/2000/svg';
+    document.querySelectorAll('.folder.g').forEach((f, n) => {
+      const sheet = f.querySelector('.sheet');
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('class', 'rim'); svg.setAttribute('aria-hidden', 'true');
+      svg.innerHTML = `<defs><linearGradient id="rim${n}" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".4" stop-color="#fff" stop-opacity=".4"/><stop offset=".75" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".45"/></linearGradient></defs><path stroke="url(#rim${n})"/>`;
+      sheet.prepend(svg);
+      const path = svg.querySelector('path');
+      const draw = () => {
+        const w = sheet.offsetWidth, h = sheet.offsetHeight, r = 26, d = 30, a = w * .46;
+        const p = `M0 ${r}Q0 0 ${r} 0H${a}C${a + 30} 0 ${a + 34} ${d} ${a + 66} ${d}H${w - r}Q${w} ${d} ${w} ${d + r}V${h - r}Q${w} ${h} ${w - r} ${h}H${r}Q0 ${h} 0 ${h - r}Z`;
+        path.setAttribute('d', p);
+        sheet.style.clipPath = `path('${p}')`;
+      };
+      draw(); new ResizeObserver(draw).observe(sheet);
+    });
+    if (matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(l => l.forEach(e => e.target.classList.toggle('open', e.isIntersecting)), { rootMargin: '-42% 0px -42% 0px' });
+      document.querySelectorAll('.folder.g').forEach(f => io.observe(f));
+    }
   })();
 </script>
 </body>
