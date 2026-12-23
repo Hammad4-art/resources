@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reverse Engineer Reel: a free Claude skill for video editing · Hammad Mahmood</title>
+<meta name="description" content="A free Claude skill that breaks any reel down frame by frame: the motion, the cuts, the captions and the sound. Then you rebuild the style with your own story.">
+<link rel="canonical" href="https://studiohammad.com/resources/skills/reverse-engineer-reel/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Hammad Mahmood">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#F7F7F7">
+<link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon-64.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Studio Hammad">
+<meta property="og:url" content="https://studiohammad.com/resources/skills/reverse-engineer-reel/">
+<meta property="og:title" content="Rebuild the reels you love, with Claude">
+<meta property="og:description" content="A free Claude skill that breaks any reel down frame by frame: the motion, the cuts, the captions and the sound. Then you rebuild the style with your own story.">
+<meta property="og:image" content="https://studiohammad.com/resources/skills/reverse-engineer-reel/media/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Reverse Engineer Reel (Claude skill)","description":"A free Claude skill that breaks any reel down frame by frame: the motion, the cuts, the captions and the sound. Then you rebuild the style with your own story.","url":"https://studiohammad.com/resources/skills/reverse-engineer-reel/","downloadUrl":"https://github.com/Hammad4-art/reverse-engineer-reel/releases/latest/download/reverse-engineer-reel.skill","applicationCategory":"MultimediaApplication","operatingSystem":"Claude","license":"https://opensource.org/license/mit","isAccessibleForFree":true,"image":"https://studiohammad.com/resources/skills/reverse-engineer-reel/media/og.jpg","author":{"@type":"Person","@id":"https://studiohammad.com/#hammad","name":"Hammad Mahmood"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;800&family=Indie+Flower&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F7F7F7; --card:#FFFFFF; --soft:#EFEDEA; --ink:#17130F; --body:#4B4B4B; --muted:#77716B;
+    --orange:#FE5900; --orange-text:#C24400; --line:#E6E2DE;
+    --r-btn:14px; --r-card:28px; --r-band:40px;
+    --hand:"Indie Flower",cursive;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{overflow-x:clip}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:100px}
+  body{position:relative;background:var(--paper);color:var(--ink);font:400 17px/1.55 "Satoshi",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .paper-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+  .paper-bg::before{content:"";position:absolute;inset:0;opacity:.04;background:url(../../assets/brush.svg) center top/min(1400px,140%) auto repeat-y}
+  .paper-bg::after{content:"";position:absolute;inset:0;opacity:.35;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .32 0 0 0 0 .24 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  a{color:inherit}
+  img{display:block}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  :focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:8px}
+
+  /* ---------- nav ---------- */
+  .nav{position:fixed;top:0;left:50%;z-index:50;width:100%;transform:translateX(-50%);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;
+    padding:16px max(22px,calc((100% - 1236px) / 2));border-radius:0;background:rgba(247,247,247,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:inset 0 -1px 0 rgba(23,19,15,.07);
+    transition:width .55s cubic-bezier(.2,.8,.2,1),top .55s cubic-bezier(.2,.8,.2,1),padding .55s cubic-bezier(.2,.8,.2,1),border-radius .55s ease,box-shadow .4s ease}
+  .nav.scrolled{top:14px;width:min(1000px,calc(100% - 24px));padding:8px 8px 8px 10px;border-radius:20px;
+    box-shadow:0 0 0 1px rgba(23,19,15,.08),0 12px 30px -18px rgba(23,19,15,.35)}
+  .brand{justify-self:start;display:flex;align-items:center;gap:10px;text-decoration:none;font:800 17px/1 "Poppins",sans-serif;letter-spacing:-.02em}
+  .brand img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+  .brand i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--orange);margin-left:2px;vertical-align:1px}
+  .nav .links{display:flex;gap:6px;justify-self:center}
+  .nav .links a{font:500 15.5px/1 "Satoshi",sans-serif;text-decoration:none;padding:11px 16px;color:var(--body);border-radius:12px}
+  .nav .links a:hover{color:var(--ink);background:rgba(23,19,15,.05)}
+  .nav .go{justify-self:end;white-space:nowrap}
+  .nav .go{display:flex;align-items:center;gap:8px}
+  /* LinkedIn: a round light button beside Book a call; the icon turns LinkedIn blue on hover */
+  .li-btn{width:37px;height:37px;flex:none;display:grid;place-items:center;border-radius:50%;color:var(--ink);text-decoration:none;
+    background:linear-gradient(180deg,#FFFFFF 0%,#F3F1EE 100%);box-shadow:0 0 0 2px #E4E1DD,0 8px 18px -12px rgba(23,19,15,.35),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(23,19,15,.07);
+    transition:color .2s ease,box-shadow .25s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+  .li-btn svg{width:16px;height:16px}
+  .li-btn:hover,.li-btn:focus-visible{color:#0A66C2;transform:translateY(-1.5px);box-shadow:0 0 0 2px #D6D1CB,0 10px 22px -12px rgba(23,19,15,.4),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(23,19,15,.07)}
+  .li-btn:active{filter:brightness(.94)}
+
+  /* ---------- buttons: tactile, light touch ---------- */
+  .btn{position:relative;display:inline-flex;align-items:center;gap:9px;padding:14px 22px;border-radius:15px;font:700 15.5px/1 "Satoshi",sans-serif;text-decoration:none;border:0;cursor:pointer;
+    transition:box-shadow .25s ease,filter .2s ease,background .2s ease,transform .25s ease}
+  .btn svg{width:17px;height:17px;transition:transform .2s ease}
+  .btn:active{filter:brightness(.94)}
+  .btn-primary{color:#fff;background:linear-gradient(180deg,#0A0807 0%,#1D1A17 60%,#2C2825 100%);
+    box-shadow:0 0 0 2px #E4E1DD,0 10px 20px -12px rgba(23,19,15,.55),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.5)}
+  .btn-primary{isolation:isolate;overflow:hidden}
+  .btn-primary svg{position:relative}
+  /* primary hover: a soft orange glow rises from the bottom center, kept inside the button (overflow:hidden), then keeps breathing
+     like a light under the surface: it swells, sways a little and brightens in a slow loop. The button lifts a touch. */
+  .btn-primary{transition:box-shadow .45s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+  .btn-primary::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;transform-origin:50% 100%;
+    background:radial-gradient(80% 140% at 50% 132%,rgba(255,128,48,.78) 0%,rgba(254,89,0,.34) 44%,rgba(254,89,0,.08) 66%,rgba(254,89,0,0) 80%);
+    opacity:0;transform:translateY(45%);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+  .btn-primary::after{content:"";position:absolute;left:20%;right:20%;bottom:0;height:1px;z-index:-1;pointer-events:none;transform-origin:50% 100%;
+    background:linear-gradient(90deg,rgba(255,150,90,0),rgba(255,160,100,.85),rgba(255,150,90,0));opacity:0;transition:opacity .5s ease}
+  .btn-primary:hover::before,.btn-primary:focus-visible::before{opacity:1;transform:none;animation:ember 3.6s ease-in-out .5s infinite}
+  .btn-primary:hover::after,.btn-primary:focus-visible::after{opacity:1;animation:ember-line 3.6s ease-in-out .5s infinite}
+  @keyframes ember{0%,100%{scale:1 1;translate:0 0;filter:brightness(1)}30%{scale:1.06 1.14;translate:-5% 0;filter:brightness(1.22)}62%{scale:.97 1.05;translate:4% 0;filter:brightness(.9)}}
+  @keyframes ember-line{0%,100%{scale:1 1;translate:0 0;filter:brightness(1)}30%{scale:1.25 1;translate:-5% 0;filter:brightness(1.35)}62%{scale:.9 1;translate:4% 0;filter:brightness(.85)}}
+  .btn-primary:hover{transform:translateY(-1.5px);box-shadow:0 0 0 2px #E4E1DD,0 14px 22px -12px rgba(23,19,15,.6),inset 0 1px 0 rgba(255,255,255,.25)}
+  .btn-primary:hover svg.dn{transform:translateY(3px)}
+  .btn-light{color:var(--ink);background:linear-gradient(180deg,#FFFFFF 0%,#F3F1EE 100%);
+    box-shadow:0 0 0 2px #E4E1DD,0 8px 18px -12px rgba(23,19,15,.35),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(23,19,15,.07)}
+  .btn-light:hover{box-shadow:0 0 0 2px #D6D1CB,0 10px 22px -12px rgba(23,19,15,.4),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(23,19,15,.07)}
+  .btn-sm{padding:11px 16px;font-size:14.5px;border-radius:13px}
+  .btn-flat{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;font:700 15px/1 "Satoshi",sans-serif;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s ease}
+  .btn-flat:hover{transform:translateY(-2px);box-shadow:0 12px 20px -12px rgba(23,19,15,.6)}
+
+
+  .nav .links a[aria-current]{color:var(--ink);background:rgba(23,19,15,.05)}
+  /* ---------- hero: the two reels are the pitch ---------- */
+  .hero{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);align-items:center;gap:clamp(32px,4vw,64px);padding:132px 0 96px;width:min(1280px,calc(100vw - 44px));margin-left:calc(50% - min(640px,50vw - 22px))}
+  h1{font:800 clamp(40px,4.7vw,62px)/.98 "Poppins",sans-serif;letter-spacing:-.045em;text-transform:uppercase}
+  h1 .o,h2 .o{color:var(--orange)}
+  .lede{max-width:470px;margin-top:24px;font-size:20px;color:var(--body)}
+  .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px;padding:2px}
+  .works{max-width:470px;margin-top:16px;font-size:18px;color:var(--body)} .works b{color:var(--ink)}
+  .small{margin-top:20px;font-size:15px;color:var(--muted)}
+  .reels{display:flex;justify-content:center;gap:16px;align-items:flex-start}
+  .reel{flex:1 1 0;max-width:270px;min-width:0}
+  .reel.talking-head{margin-top:44px} .reel.motion{margin-top:88px}
+  .screen{position:relative;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:var(--ink);box-shadow:0 30px 50px -30px rgba(23,19,15,.6)}
+  .motion .screen,.ai-video .screen{background:#F6F6F6;box-shadow:0 0 0 1px var(--line),0 30px 50px -30px rgba(23,19,15,.6)}
+  .screen video{display:block;width:100%;height:100%;object-fit:cover}
+  .play{position:absolute;inset:0;width:100%;border:0;cursor:pointer;background:none;display:flex;align-items:flex-end;justify-content:center;padding:16px;border-radius:26px}
+  .play span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;padding:12px 16px 12px 12px;border-radius:13px;background:#fff;color:var(--ink);font:700 14.5px/1 "Satoshi",sans-serif;box-shadow:0 10px 22px -10px rgba(0,0,0,.6);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .play svg{width:17px;height:17px;color:var(--orange)}
+  .play em,.play i{font-style:normal}
+  .play:hover span{transform:translateY(-3px)}
+  .play:focus-visible{outline-offset:-6px}
+  figcaption{margin-top:14px;font-size:15px;color:var(--muted);text-align:center}
+  figcaption b{color:var(--ink)}
+  h2{font:600 clamp(32px,4.4vw,50px)/1.06 "Poppins",sans-serif;letter-spacing:-.035em;max-width:760px}
+  .sub{margin-top:14px;color:var(--muted);font-size:18px;max-width:600px}
+
+  /* ---------- the strip: a contact sheet, the first thing the skill makes ---------- */
+  .dark{background:var(--ink);color:#fff;border-radius:var(--r-band);padding:76px 0 72px;overflow:hidden}
+  .dark h2,.dark .sub,.reads{margin-left:60px;margin-right:60px}
+  .dark h2{color:#EFEAE5} .dark .sub{color:#B4ADA6}
+  .strip{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:14px 60px 0}
+  .ref{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap;margin:40px 60px 0;font-size:16px;color:#B4ADA6}
+  .ref b{color:#EFEAE5;margin-right:8px}
+  .ref a{color:#EFEAE5;text-decoration:none;border-bottom:1.5px solid rgba(255,255,255,.28);padding-bottom:2px}
+  .ref a:hover{border-color:#fff}
+  .cell i{display:block;aspect-ratio:220/391;background-size:800% 100%;border-radius:10px}
+  .cell span{display:block;margin-top:8px;font:500 13px/1 "Satoshi",sans-serif;color:#A39C95;font-variant-numeric:tabular-nums}
+  .reads{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:48px}
+  .reads h3{font:600 18px/1.2 "Poppins",sans-serif;letter-spacing:-.01em}
+  .reads p{margin-top:8px;color:#B4ADA6;font-size:15.5px}
+
+  /* ---------- steps ---------- */
+  .how{padding:112px 0 0}
+  .steps{list-style:none;margin-top:44px;border-top:1px solid var(--line)}
+  .steps > li{display:grid;grid-template-columns:56px 1fr 1.25fr;gap:24px;padding:32px 0;border-bottom:1px solid var(--line);align-items:start}
+  .steps .n{font:600 22px/1.2 "Poppins",sans-serif;color:var(--orange-text)}
+  .steps h3{font:600 22px/1.2 "Poppins",sans-serif;letter-spacing:-.02em}
+  .steps p{color:var(--body);font-size:16.5px}
+  .steps p + p,.steps p + .copy,.steps .copy + p,.steps .tools + p{margin-top:14px}
+  .steps a:not(.btn){color:var(--orange-text);text-underline-offset:3px}
+  .copy{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 14px 18px}
+  .copy > span{flex:1;min-width:0;font-size:15.5px;line-height:1.5;overflow-wrap:anywhere}
+  .copy mark{background:none;color:inherit;font-weight:700}
+  .copy button{flex:none;border:0;cursor:pointer;border-radius:11px;background:var(--soft);color:var(--ink);font:700 14px/1 "Satoshi",sans-serif;padding:12px 14px;min-width:98px}
+  .copy button:hover{background:#E4E0DB}
+  .copy button svg{width:15px;height:15px;margin-right:6px;vertical-align:-2px}
+  .copy button.ok,.copy button.ok:hover{background:#E3F4E8;color:#146C36}
+
+  .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .steps .tools a{display:inline-flex;align-items:center;gap:9px;padding:9px 15px 9px 10px;border-radius:13px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);text-decoration:none;font:700 15px/1 "Satoshi",sans-serif;transition:box-shadow .2s ease}
+  .steps .tools a:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+  .tools img{width:26px;height:26px;border-radius:7px}
+  .opt{display:block;margin-top:6px;font:500 15px/1.2 "Satoshi",sans-serif;letter-spacing:0;color:var(--muted)}
+
+  /* ---------- side by side ---------- */
+  .side{padding:104px 0 0}
+  .pairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,44px);margin-top:44px}
+  .duo{display:grid;grid-template-columns:1fr 1fr}
+  .duo a{display:block;color:inherit;text-decoration:none;border-radius:16px}
+  .duo video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:var(--soft);box-shadow:0 0 0 1px var(--line)}
+  /* two cards laid on the desk, mine on top */
+  .side .pairs{margin-top:64px}
+  .side .duo figure{position:relative;transition:transform .45s cubic-bezier(.2,.9,.3,1.1)}
+  .side .duo figure:first-child{transform:rotate(-4deg)}
+  .side .duo figure:last-child{z-index:1;margin-left:-6px;transform:translateY(14px) rotate(3deg)}
+  .side .pair:hover figure:first-child{transform:rotate(-1deg)} .side .pair:hover figure:last-child{transform:rotate(1deg)}
+  .side .duo video{box-shadow:0 0 0 4px #fff,0 22px 34px -20px rgba(23,19,15,.6)}
+  .side .duo figcaption{pointer-events:none;position:absolute;left:50%;top:-13px;transform:translateX(-50%);margin:0;padding:7px 12px;border-radius:999px;background:#fff;color:var(--ink);font-weight:700;font-size:13.5px;line-height:1;white-space:nowrap;box-shadow:0 6px 14px -6px rgba(23,19,15,.5)}
+  .side .duo figure:last-child figcaption{background:var(--ink);color:#fff}
+/* footer: minimal, with the spider sitting on the call button */
+.foot{position:relative;overflow:hidden;margin-top:110px;padding:64px 0 40px;background:#17130F;color:#F3EDE6;border-radius:40px 40px 0 0}
+.foot .dots{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}   /* the edge fade is drawn into the dots (see the footer script) */
+.foot .wrap{position:relative}
+.foot .ask{display:grid;grid-template-columns:1fr auto;gap:28px 40px;align-items:end}
+.foot .hand{font:400 24px/1 var(--hand);color:#FF9A5C;display:inline-block;transform:rotate(-3deg)}
+.foot h2{font:600 clamp(32px,4.6vw,52px)/1.04 "Poppins",sans-serif;letter-spacing:-.04em;color:#EFEAE5;margin-top:10px}
+.foot h2 .o{color:var(--orange)}
+.foot .ask p{color:#B4ADA6;margin-top:12px;max-width:520px;font-size:17px}
+.cta-wrap{position:relative;display:inline-flex;padding-top:104px}
+.book-btn{position:relative;z-index:1;display:inline-flex;align-items:center;gap:12px;padding:9px 24px 9px 9px;border-radius:18px;text-decoration:none;
+ font:700 17px/1 "Satoshi",sans-serif;color:#151210;background:linear-gradient(180deg,#F8F4EF,#F1EAE3);
+ box-shadow:0 0 0 1px rgba(255,170,120,.55),0 10px 30px -10px rgba(254,89,0,.5);transition:box-shadow .3s ease}
+.book-btn:hover{box-shadow:0 0 0 1px rgba(255,150,90,.85),0 12px 36px -8px rgba(254,89,0,.65)}
+.book-btn img{width:44px;height:44px;border-radius:12px;object-fit:cover;transform:rotate(-7deg);box-shadow:0 4px 10px -4px rgba(23,19,15,.45);transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+.book-btn:hover img{transform:rotate(4deg) scale(1.04)}
+.book-btn svg{width:19px;height:19px;margin-left:4px}
+.sp{position:absolute;z-index:2;right:34px;bottom:calc(62px - 25px);width:84px;height:126px;pointer-events:none}
+.sp i{position:absolute;inset:0;background:url(/resources/lab/idle.webp) 0 0/84px 126px no-repeat}
+.sp .sp-body{clip-path:inset(74px 0 21px 0)}
+.sp .sp-head{clip-path:inset(0 0 46px 0);transform-origin:42px 76px;z-index:2}
+.sp .sp-leg{clip-path:inset(104px 42px 0 0);transform-origin:31.5px 105px}
+.sp .sp-leg.r{clip-path:inset(104px 0 0 42px);transform-origin:52.5px 105px}
+.foot .bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);font-size:14.5px;color:#A9A097}
+.foot .bottom>div{display:flex;flex-wrap:wrap;gap:8px 18px;min-width:0}.foot .bottom a{text-decoration:none}.foot .bottom a:hover{color:#fff}
+@media (max-width:760px){.foot .ask{grid-template-columns:1fr}.sp{right:84px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+  .foot .two{min-width:320px;display:flex;flex-direction:column;align-items:stretch;gap:14px}
+  .foot .cta-wrap .book-btn{flex:1} .foot .book-btn svg{margin-left:auto}
+  .foot .sp{right:34px}
+  .foot :focus-visible{outline-offset:4px}
+  /* ---------- booking modal ---------- */
+  .bm-lock,.bm-lock body{overflow:hidden}
+  .bm{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;background:rgba(247,247,247,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);transition:background .35s ease,backdrop-filter .35s ease,-webkit-backdrop-filter .35s ease;cursor:auto}
+  .bm.open{background:rgba(247,247,247,.28);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1)}
+  .bm[hidden]{display:none}
+  .bm-panel{position:relative;display:flex;flex-direction:column;width:min(1020px,100%);max-height:calc(100vh - 48px);overflow:hidden;background:#fff;border-radius:24px;box-shadow:0 40px 90px -30px rgba(23,19,15,.45),0 14px 30px -14px rgba(23,19,15,.25),0 0 0 1px rgba(23,19,15,.06);will-change:transform,clip-path}
+  .bm-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px 10px 22px;flex:none}
+  .bm-body{position:relative;flex:1;overflow:auto;overscroll-behavior:contain;padding:0 18px 14px}
+  .bm-close{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .3s ease,color .3s ease,border-color .3s ease,transform .3s ease}
+  .bm-title{display:flex;align-items:center;gap:10px;font:600 15px/1 "Poppins",sans-serif;color:var(--ink)}
+  .bm-title img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+  .bm-close svg{width:18px;height:18px}
+  .bm-close:hover,.bm-close:focus-visible{background:var(--ink);color:#fff;border-color:var(--ink);transform:rotate(90deg)}
+  .bm-load{position:absolute;inset:0 18px 14px;display:flex;align-items:center;justify-content:center;gap:12px;min-height:420px;font:500 15px/1 "Satoshi",sans-serif;color:var(--muted)}
+  .bm-load span{width:22px;height:22px;border-radius:50%;border:2.5px solid #F1D6C6;border-top-color:var(--orange);animation:spin .8s linear infinite}
+  .bm.ready .bm-load{display:none}
+  #calInline{position:relative;z-index:1;width:100%;min-height:420px}
+  /* phones: a full-screen sheet; the calendar scrolls inside itself, so a swipe always moves the dates and times */
+  @media (max-width:720px){
+    .bm{padding:0;place-items:stretch}
+    .bm-panel{width:100%;height:100vh;height:100dvh;max-height:none;border-radius:0}
+    .bm-head{padding:calc(10px + env(safe-area-inset-top)) 12px 8px 16px;border-bottom:1px solid var(--line)}
+    .bm-body{padding:0;overflow:hidden;display:flex;flex-direction:column}
+    .bm-load{inset:0}
+    #calInline{flex:1;min-height:0;height:100%}
+    #calInline iframe{height:100%!important;padding-bottom:env(safe-area-inset-bottom)}
+  }
+
+
+  @media (max-width:900px){
+    .nav{grid-template-columns:auto 1fr;padding:12px 16px}
+    .nav.scrolled{top:10px;padding:7px 7px 7px 9px}
+    .nav .links{display:none}
+    .hero{grid-template-columns:1fr;padding:104px 0 68px;gap:44px;width:auto;margin-left:0}
+    .reels{gap:12px}
+    .reel.talking-head{margin-top:24px} .reel.motion{margin-top:48px}
+    .screen,.play{border-radius:20px}
+    .play{padding:10px}
+    .play span{font-size:13px;padding:10px 12px 10px 9px;gap:5px}
+    .dark{margin:0 -10px;border-radius:32px;padding:56px 0}
+    .dark h2,.dark .sub,.reads{margin-left:24px;margin-right:24px}
+    .strip{grid-template-columns:repeat(4,1fr);gap:12px 6px;margin:14px 24px 0}
+    .ref{margin:34px 24px 0} .ref b{display:block}
+    .reads{grid-template-columns:1fr 1fr;gap:28px 22px}
+    .how{padding-top:84px}
+    .steps > li{grid-template-columns:32px 1fr;gap:10px 8px}
+    .steps > li > div:last-child{grid-column:1/-1}
+    .side{padding-top:84px}
+  }
+  @media (max-width:1240px){.play i{display:none}figcaption b{display:block}}
+  @media (max-width:620px){.reels{display:grid;grid-template-columns:1fr 1fr;gap:28px 12px}.reel{max-width:none}.reel.ai-video{grid-column:1/-1;width:68%;margin:0 auto}.reel.talking-head,.reel.motion{margin-top:0}.pairs{grid-template-columns:1fr;gap:40px}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="paper-bg" aria-hidden="true"></div>
+<nav class="nav" aria-label="Page">
+  <a class="brand" href="../../" aria-label="Hammad Mahmood, home"><img src="../../assets/hammad.jpg" alt=""><span>HM<i></i></span></a>
+  <div class="links"><a href="../../#playbooks">Playbooks</a><a href="../../#plugins">Plugins</a><a href="../../#skills" aria-current="true">AI skills</a><a href="/articles/">Articles</a><a href="../../#about">About</a></div>
+  <div class="go">
+    <a class="li-btn" href="https://www.linkedin.com/in/hammad-mahmood/" target="_blank" rel="noopener" aria-label="Hammad on LinkedIn" data-track="linkedin"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.16-.02-2.64-1.61-2.64-1.61 0-1.86 1.26-1.86 2.56v4.92h-4z"/></svg></a>
+    <a class="btn btn-primary btn-sm" href="https://cal.com/hammad-mahmood/15min" target="_blank" rel="noopener" data-track="book">Book a call</a>
+  </div>
+</nav>
+<main class="wrap">
+  <header class="hero">
+    <div>
+      <h1>Rebuild the reels you <span class="o">love</span></h1>
+      <p class="lede">Give Claude any reel and this skill breaks it down frame by frame: the motion, the cuts, the sound. Then you add your own story and your own spin.</p>
+      <p class="works">Works for <b>motion graphics</b>, <b>talking head videos</b> and <b>AI&nbsp;videos</b>.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/Hammad4-art/reverse-engineer-reel/releases/latest/download/reverse-engineer-reel.skill" data-track="skill">Download the skill <svg class="dn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a>
+        <a class="btn btn-light" href="https://github.com/Hammad4-art/reverse-engineer-reel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.12.68-3.78-1.32-3.78-1.32-.5-1.3-1.24-1.64-1.24-1.64-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.72.4-1.22.71-1.5-2.49-.28-5.1-1.24-5.1-5.54 0-1.22.43-2.22 1.15-3-.12-.29-.5-1.43.1-2.97 0 0 .94-.3 3.08 1.14a10.7 10.7 0 0 1 5.6 0c2.14-1.44 3.08-1.14 3.08-1.14.6 1.54.22 2.68.1 2.96.72.8 1.15 1.8 1.15 3.01 0 4.31-2.62 5.26-5.11 5.53.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8z"/></svg> View on GitHub</a>
+      </div>
+      <p class="small">Free, no email needed.</p>
+    </div>
+    <div class="reels">
+      <figure class="reel ai-video">
+        <div class="screen">
+          <video src="media/ai-video-loop.mp4" poster="media/ai-video-loop.jpg" data-full="media/ai-video.mp4" data-poster="media/ai-video.jpg" width="400" height="711" muted loop playsinline autoplay preload="metadata" aria-hidden="true" tabindex="-1"></video>
+          <button class="play" type="button" aria-label="Watch my AI intro reel with sound"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg><em>Watch<i> with sound</i></em></span></button>
+        </div>
+        <figcaption><b>AI video</b> 30 seconds</figcaption>
+      </figure>
+      <figure class="reel talking-head">
+        <div class="screen">
+          <video src="media/talking-head-loop.mp4" poster="media/talking-head-loop.jpg" data-full="media/talking-head.mp4" data-poster="media/talking-head.jpg" width="400" height="711" muted loop playsinline autoplay preload="metadata" aria-hidden="true" tabindex="-1"></video>
+          <button class="play" type="button" aria-label="Watch the talking head reel with sound"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg><em>Watch<i> with sound</i></em></span></button>
+        </div>
+        <figcaption><b>Talking head</b> 54 seconds</figcaption>
+      </figure>
+      <figure class="reel motion">
+        <div class="screen">
+          <video src="media/motion-loop.mp4" poster="media/motion-loop.jpg" data-full="media/motion.mp4" data-poster="media/motion.jpg" width="400" height="711" muted loop playsinline autoplay preload="metadata" aria-hidden="true" tabindex="-1"></video>
+          <button class="play" type="button" aria-label="Watch the motion reel with sound"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg><em>Watch<i> with sound</i></em></span></button>
+        </div>
+        <figcaption><b>Motion</b> 38 seconds</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <section class="dark">
+    <h2>It watches a reel the way an editor does</h2>
+    <p class="sub">These reels inspired mine. The skill lays a reel out in frames like this, then reads what repeats.</p>
+    <div class="ref"><p><b>Bomi, Aslani, Render.rrush and Hamza Fareed</b> Inspired my AI intro reel</p></div>
+    <div class="strip" role="img" aria-label="Two frames each from reels by Bomi, Aslani, Render.rrush and Hamza Fareed"><div class="cell"><i style="background-image:url(media/strip-intro.jpg);background-position:0.000% 0"></i><span>Bomi</span></div><div class="cell"><i style="background-image:url(media/strip-intro.jpg);background-position:14.286% 0"></i><span>Bomi</span></div><div class="cell"><i style="background-image:url(media/strip-intro.jpg);background-position:28.571% 0"></i><span>Aslani</span></div><div class="cell"><i style="background-image:url(media/strip-intro.jpg);background-position:42.857% 0"></i><span>Aslani</span></div><div class="cell"><i style="background-image:url(media/strip-intro.jpg);background-position:57.143% 0"></i><span>Render.rrush</span></div><div class="cell"><i style="background-image:url(media/strip-intro.jpg);background-position:71.429% 0"></i><span>Render.rrush</span></div><div class="cell"><i style="background-image:url(media/strip-intro.jpg);background-position:85.714% 0"></i><span>Hamza</span></div><div class="cell"><i style="background-image:url(media/strip-intro.jpg);background-position:100.000% 0"></i><span>Hamza</span></div></div>
+    <div class="ref"><p><b>Tohid Golkar</b> Inspired my motion reel</p><a href="https://www.instagram.com/reel/DgXwbgDIaEp/" target="_blank" rel="noopener">Watch the original</a></div>
+    <div class="strip" role="img" aria-label="Eight frames from Tohid Golkar's 28 years of design reel"><div class="cell"><i style="background-image:url(media/strip-tohid.jpg);background-position:0.000% 0"></i><span>0:02</span></div><div class="cell"><i style="background-image:url(media/strip-tohid.jpg);background-position:14.286% 0"></i><span>0:06</span></div><div class="cell"><i style="background-image:url(media/strip-tohid.jpg);background-position:28.571% 0"></i><span>0:10</span></div><div class="cell"><i style="background-image:url(media/strip-tohid.jpg);background-position:42.857% 0"></i><span>0:14</span></div><div class="cell"><i style="background-image:url(media/strip-tohid.jpg);background-position:57.143% 0"></i><span>0:18</span></div><div class="cell"><i style="background-image:url(media/strip-tohid.jpg);background-position:71.429% 0"></i><span>0:22</span></div><div class="cell"><i style="background-image:url(media/strip-tohid.jpg);background-position:85.714% 0"></i><span>0:25</span></div><div class="cell"><i style="background-image:url(media/strip-tohid.jpg);background-position:100.000% 0"></i><span>0:29</span></div></div>
+    <div class="ref"><p><b>Arshman Khalid</b> Inspired my talking head reel</p><a href="https://www.instagram.com/p/DfjiRwPOxa3/" target="_blank" rel="noopener">Watch the original</a></div>
+    <div class="strip" role="img" aria-label="Eight frames from Arshman Khalid's split screen reel"><div class="cell"><i style="background-image:url(media/strip-arshman.jpg);background-position:0.000% 0"></i><span>0:03</span></div><div class="cell"><i style="background-image:url(media/strip-arshman.jpg);background-position:14.286% 0"></i><span>0:10</span></div><div class="cell"><i style="background-image:url(media/strip-arshman.jpg);background-position:28.571% 0"></i><span>0:17</span></div><div class="cell"><i style="background-image:url(media/strip-arshman.jpg);background-position:42.857% 0"></i><span>0:24</span></div><div class="cell"><i style="background-image:url(media/strip-arshman.jpg);background-position:57.143% 0"></i><span>0:31</span></div><div class="cell"><i style="background-image:url(media/strip-arshman.jpg);background-position:71.429% 0"></i><span>0:38</span></div><div class="cell"><i style="background-image:url(media/strip-arshman.jpg);background-position:85.714% 0"></i><span>0:45</span></div><div class="cell"><i style="background-image:url(media/strip-arshman.jpg);background-position:100.000% 0"></i><span>0:50</span></div></div>
+    <div class="reads">
+      <div><h3>Cuts</h3><p>Every cut, its time, and how long each shot stays.</p></div>
+      <div><h3>Captions</h3><p>The style, the timing, and how the words move.</p></div>
+      <div><h3>Motion</h3><p>Camera moves, transitions, and the few moves it repeats.</p></div>
+      <div><h3>Sound</h3><p>The tempo, the drops, and where each effect lands.</p></div>
+    </div>
+  </section>
+
+  <section class="how" id="install">
+    <h2>How to use it</h2>
+    <p class="sub">It won't be one prompt. Mine took multiple revisions, and that's what made it mine.</p>
+    <ol class="steps">
+      <li><span class="n">1</span><h3>Add it to Claude</h3><div>
+        <p><a href="https://github.com/Hammad4-art/reverse-engineer-reel/releases/latest/download/reverse-engineer-reel.skill" data-track="skill">Download the skill</a>. In Claude, open Customize, then Skills (called Plugins in newer versions), and upload the file. <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude" target="_blank" rel="noopener">Claude's guide</a> shows each click.</p>
+        <p>On Claude Code, run this instead:</p>
+        <div class="copy"><span>git clone https://github.com/Hammad4-art/reverse-engineer-reel ~/.claude/skills/reverse-engineer-reel</span><button type="button">Copy</button></div>
+      </div></li>
+      <li><span class="n">2</span><h3>Bring a reel you love</h3><div>
+        <p>Paste your link and your story into this, then send it to Claude:</p>
+        <div class="copy"><span>Reverse engineer this reel: <mark>[link to the reel]</mark>. Then help me make my own version about <mark>[your story]</mark>.</span><button type="button" aria-live="polite">Copy</button></div>
+        <p>If Claude can't open the link, save or screen-record the reel and give it the file.</p>
+      </div></li>
+      <li><span class="n">3</span><h3>Want AI video in it?<span class="opt">Optional</span></h3><div>
+        <p>My intro reel is my AI avatar, made in Higgsfield. Connect Higgsfield, ImagineArt or any video model you like, and Claude can make the clips for your version too.</p>
+        <div class="tools"><a href="https://higgsfield.ai/mcp" target="_blank" rel="noopener"><img src="media/higgsfield.png" alt="">Higgsfield</a><a href="https://www.imagine.art/mcp" target="_blank" rel="noopener"><img src="media/imagineart.png" alt="">ImagineArt</a></div>
+        <p>They use their own paid credits. The skill shows you the cost and waits for your OK.</p>
+      </div></li>
+      <li><span class="n">4</span><h3>Make it yours</h3><div>
+        <p>You get a written breakdown and a plan for your version. Add your story and your taste, then keep giving notes until it feels right.</p>
+        <p>On your own computer it needs ffmpeg and Python. Motion reels also need Node.js and Chrome.</p>
+      </div></li>
+    </ol>
+  </section>
+
+  <section class="side">
+    <h2>The inspiration and mine</h2>
+    <p class="sub">I took the style from reels I love and told my own story.</p>
+    <div class="pairs">
+      <div class="pair" role="group" aria-label="AI video: Bomi, then mine"><div class="duo"><figure><video src="media/pair-bomi.mp4" poster="media/pair-bomi.jpg" width="360" height="640" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><figcaption>Bomi</figcaption></figure><figure><a href="https://www.instagram.com/hammad.dezign/reels/" target="_blank" rel="noopener" data-track="instagram" aria-label="See my reels on Instagram (AI video)"><video src="media/pair-ai-video.mp4" poster="media/pair-ai-video.jpg" width="360" height="640" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></a><figcaption>Mine</figcaption></figure></div></div>
+      <div class="pair" role="group" aria-label="Talking head: Arshman Khalid, then mine"><div class="duo"><figure><video src="media/pair-arshman.mp4" poster="media/pair-arshman.jpg" width="360" height="640" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><figcaption>Arshman Khalid</figcaption></figure><figure><a href="https://www.instagram.com/hammad.dezign/reels/" target="_blank" rel="noopener" data-track="instagram" aria-label="See my reels on Instagram (Talking head)"><video src="media/pair-talking-head.mp4" poster="media/pair-talking-head.jpg" width="360" height="640" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></a><figcaption>Mine</figcaption></figure></div></div>
+      <div class="pair" role="group" aria-label="Motion: Tohid Golkar, then mine"><div class="duo"><figure><video src="media/pair-tohid.mp4" poster="media/pair-tohid.jpg" width="360" height="640" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><figcaption>Tohid Golkar</figcaption></figure><figure><a href="https://www.instagram.com/hammad.dezign/reels/" target="_blank" rel="noopener" data-track="instagram" aria-label="See my reels on Instagram (Motion)"><video src="media/pair-motion.mp4" poster="media/pair-motion.jpg" width="360" height="640" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></a><figcaption>Mine</figcaption></figure></div></div>
+    </div>
+  </section>
+</main>
+<footer class="foot"><canvas class="dots" aria-hidden="true"></canvas><div class="wrap">
+  <div class="ask">
+    <div><span class="hand">there's more</span>
+      <h2>Want more<br><span class="o">free resources?</span></h2>
+      <p>Playbooks, Figma plugins and AI workflows from my real client work. No email needed.</p></div>
+    <div class="two">
+      <div class="cta-wrap">
+        <div class="sp" aria-hidden="true"><i class="sp-leg l"></i><i class="sp-leg r"></i><i class="sp-body"></i><i class="sp-head"></i></div>
+        <a class="book-btn" href="../../#folders"><img src="../../assets/hammad.jpg" alt=""><span>Get the free stuff</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="bottom">
+    <div><a href="../../#playbooks">Playbooks</a><a href="../../#plugins">Plugins</a><a href="../../#skills">AI skills</a><a href="/articles/">Articles</a><a href="../../#about">About</a><a href="https://www.linkedin.com/in/hammad-mahmood/" target="_blank" rel="noopener" data-track="linkedin">LinkedIn</a><a href="https://www.instagram.com/hammad.dezign/" target="_blank" rel="noopener">Instagram</a></div>
+    <span>&copy; 2026 Hammad Mahmood</span>
+  </div>
+</div></footer>
+<script>
+// footer: the same dot grid as the main page footer; the dots near your cursor glow and sink like a gravity well.
+// Speed (same as the main page): the grid is built once per size, each frame only repaints the square around the cursor
+// (and where it was last frame), the edge fade is worked into each dot's alpha instead of a CSS mask, and a resting
+// cursor repaints at about 30 fps. Nothing is drawn while idle.
+(function(){var foot=document.querySelector('.foot'),cv=foot&&foot.querySelector('.dots');if(!cv)return;
+ var ctx=cv.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,FW,FH,dpr,vx=-999,vy=-999,wx=-999,wy=-999,ws=0,t=0,lastT=0,lastPaint=0,raf=0;
+ var GAP=26,BOX=304,COLS=0,ROWS=0,M=new Float32Array(0),BASE=[],lastBox=null,full=true;
+ function fade(x,y){var dx=(x-.5*FW)/(.7*FW),dy=(y-.42*FH)/(.75*FH),r=Math.hypot(dx,dy);return r<=.2?1:r>=.78?0:1-(r-.2)/.58}
+ function size(){dpr=Math.min(devicePixelRatio||1,2);FW=foot.clientWidth;FH=foot.clientHeight;cv.width=FW*dpr;cv.height=FH*dpr;
+  COLS=Math.ceil((FW-GAP/2)/GAP);ROWS=Math.ceil((FH-GAP/2)/GAP);M=new Float32Array(COLS*ROWS);BASE=[];
+  for(var j=0;j<ROWS;j++)for(var i=0;i<COLS;i++){var m=fade(GAP/2+i*GAP,GAP/2+j*GAP);M[j*COLS+i]=m;BASE[j*COLS+i]='rgba(255,255,255,'+(.08*m).toFixed(4)+')'}
+  full=true;lastBox=null;later()}
+ function paint(L,T,R,B){ctx.save();ctx.beginPath();ctx.rect(L,T,R-L,B-T);ctx.clip();ctx.clearRect(L,T,R-L,B-T);
+  var R2=2*95*95,still=reduce?0:1,live=ws>.01;
+  var i0=Math.max(0,Math.floor((L-GAP/2-3)/GAP)),i1=Math.min(COLS-1,Math.ceil((R-GAP/2+3)/GAP));
+  var j0=Math.max(0,Math.floor((T-GAP/2-3)/GAP)),j1=Math.min(ROWS-1,Math.ceil((B-GAP/2+3)/GAP));
+  for(var j=j0;j<=j1;j++)for(var i=i0;i<=i1;i++){var k=j*COLS+i,m=M[k];if(m<.004)continue;
+   var x=GAP/2+i*GAP,y=GAP/2+j*GAP,px=x,py=y,rad=1,col=BASE[k],dx=wx-x,dy=wy-y,d2=dx*dx+dy*dy;
+   if(live&&d2<90000){var f=Math.exp(-d2/R2)*ws,pull=f*.42*still,tw=f*(.45+.12*Math.sin(t*1.4))*still,c=Math.cos(tw),s=Math.sin(tw);
+    px=x+(dx*c-dy*s)*pull;py=y+(dx*s+dy*c)*pull;var rim=Math.min(1,f*(1-f)*4.2),sink=f*f;rad=(1+rim*.9)*(1-.6*sink);
+    var a=((.08+rim*.6)*(1-.75*sink)+.02)*m;col='rgba(255,'+Math.round(110+(1-rim)*90)+','+Math.round(35+(1-rim)*120)+','+a.toFixed(3)+')'}
+   ctx.beginPath();ctx.arc(px,py,rad,0,6.283);ctx.fillStyle=col;ctx.fill()}
+  ctx.restore()}
+ function draw(now){raf=0;now=now||performance.now();var dt=Math.min(50,now-(lastT||now));lastT=now;t+=dt/1000;var on=vx>-900;
+  if(on&&wx<-900){wx=vx;wy=vy}if(on){var e=1-Math.exp(-dt/70);wx+=(vx-wx)*e;wy+=(vy-wy)*e}
+  ws+=((on?1:0)-ws)*(1-Math.exp(-dt/(on?220:380)));
+  var settled=on&&Math.hypot(vx-wx,vy-wy)<=.3&&ws>=.99;
+  if(!full&&settled&&now-lastPaint<30){raf=requestAnimationFrame(draw);return}
+  lastPaint=now;ctx.setTransform(dpr,0,0,dpr,0,0);
+  var box=ws>.01?[Math.floor(wx-BOX),Math.floor(wy-BOX),Math.ceil(wx+BOX),Math.ceil(wy+BOX)]:null;
+  if(full){paint(0,0,FW,FH);full=false}
+  else if(box||lastBox){var a=box||lastBox,b=lastBox||box;
+   paint(Math.max(0,Math.min(a[0],b[0])),Math.max(0,Math.min(a[1],b[1])),Math.min(FW,Math.max(a[2],b[2])),Math.min(FH,Math.max(a[3],b[3])))}
+  lastBox=box;
+  if(on?!settled||!reduce:ws>.01)raf=requestAnimationFrame(draw);
+  else if(lastBox)raf=requestAnimationFrame(draw)}
+ function later(){if(!raf){lastT=0;raf=requestAnimationFrame(draw)}}
+ foot.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse'&&e.pointerType!=='pen')return;var r=foot.getBoundingClientRect();vx=e.clientX-r.left;vy=e.clientY-r.top;later()});
+ foot.addEventListener('pointerleave',function(){vx=vy=-999;later()});
+ addEventListener('resize',size);size();
+ if(window.ResizeObserver){var w0=FW,h0=FH;new ResizeObserver(function(){if(foot.clientWidth!==w0||foot.clientHeight!==h0){w0=foot.clientWidth;h0=foot.clientHeight;size()}}).observe(foot)}
+})();
+// nav: full width at the top, a floating pill once you scroll (same as the main page)
+(function(){var n=document.querySelector('.nav');function s(){n.classList.toggle('scrolled',scrollY>24)}addEventListener('scroll',s,{passive:true});s();})();
+// the spider sits on the call button. Legs: the same lazy swing as the phone version of the main page.
+// Head: turns toward your cursor only while you move it, then stays put.
+(function(){var sp=document.querySelector('.sp');if(!sp||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var h=sp.querySelector('.sp-head'),legs=[sp.querySelector('.sp-leg.l'),sp.querySelector('.sp-leg.r')];
+ var ta=0,ty=0,ha=0,hy=0,last=0,legT=0,vis=false;
+ addEventListener('pointermove',function(e){var r=sp.getBoundingClientRect(),dx=e.clientX-(r.left+42),dy=e.clientY-(r.top+50);
+  ta=Math.max(-20,Math.min(20,dx*.05));ty=Math.max(-3,Math.min(3,dy*.012))},{passive:true});
+ function f(now){if(!vis){last=0;return}var dt=last?Math.min(.05,(now-last)/1000):.016;last=now;
+  var k=Math.min(1,dt*6);ha+=(ta-ha)*k;hy+=(ty-hy)*k;
+  h.style.transform='translateY('+hy.toFixed(2)+'px) rotate('+ha.toFixed(2)+'deg)';
+  legT+=dt*3.4;
+  legs.forEach(function(leg,i){var a=Math.sin(legT+i*Math.PI)*40,z=Math.sin(legT*.5+i)*3;
+   leg.style.transform='perspective(90px) rotateX('+a.toFixed(1)+'deg) rotate('+(z+(i?-2:2)*Math.sin(legT+i*Math.PI)).toFixed(1)+'deg)'});
+  requestAnimationFrame(f)}
+ new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis)requestAnimationFrame(f)}).observe(sp);
+})();
+</script>
+<div class="bm" id="bookModal" hidden role="dialog" aria-modal="true" aria-label="Book a 15 minute call">
+  <div class="bm-panel">
+    <div class="bm-head">
+      <div class="bm-title"><img src="/resources/assets/hammad.jpg" alt=""><span>Book a 15 min call</span></div>
+      <button type="button" class="bm-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="bm-body">
+      <div class="bm-load" aria-hidden="true"><span></span>Loading the calendar</div>
+      <div id="calInline"></div>
+    </div>
+  </div>
+</div>
+<script>
+  (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+  (() => {
+    const modal = document.getElementById('bookModal'), panel = modal.querySelector('.bm-panel'), closeBtn = modal.querySelector('.bm-close');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let loaded = false, opener = null, anim = null;
+    const load = () => {
+      if (loaded) return; loaded = true;
+      Cal("init", "call", { origin: "https://app.cal.com" });
+      Cal.ns.call("inline", { elementOrSelector: "#calInline", calLink: "hammad-mahmood/15min", config: { layout: "month_view", theme: "light" } });
+      Cal.ns.call("ui", { theme: "light", hideEventTypeDetails: matchMedia("(max-width:720px)").matches, layout: "month_view", cssVarsPerTheme: { light: { "cal-brand": "#FE5900" } } });
+      // keep the spinner up until the calendar has actually drawn (Cal tells us), with a fallback in case that message never comes
+      Cal.ns.call("on", { action: "linkReady", callback: () => modal.classList.add('ready') });
+      const watch = new MutationObserver(() => { const f = document.querySelector('#calInline iframe'); if (f) { watch.disconnect(); f.addEventListener('load', () => setTimeout(() => modal.classList.add('ready'), 3500)); } });
+      watch.observe(document.getElementById('calInline'), { childList: true, subtree: true });
+    };
+    addEventListener('load', () => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(load, { timeout: 2000 }) : load()), 600));
+
+    // Genie: the panel pours out of the button that opened it and folds back into it on close.
+    // It scales from the button's own position, so the motion always heads straight for the button.
+    const phone = matchMedia('(max-width:720px)');
+    const genie = (from, open) => {
+      anim && anim.cancel();
+      if (phone.matches) {   // phones: the sheet simply slides up and back down
+        anim = panel.animate(open ? [{ transform: 'translateY(100%)' }, { transform: 'none' }] : [{ transform: 'none' }, { transform: 'translateY(100%)' }],
+          { duration: open ? 420 : 320, easing: open ? 'cubic-bezier(.22,.9,.3,1)' : 'cubic-bezier(.5,0,.75,.3)', fill: open ? 'none' : 'forwards' });
+        return anim.finished;
+      }
+      const p = panel.getBoundingClientRect(), b = from ? from.getBoundingClientRect() : { left: p.left + p.width / 2, top: innerHeight, width: 0, height: 0 };
+      const ox = b.left + b.width / 2 - p.left, oy = b.top + b.height / 2 - p.top;
+      panel.style.transformOrigin = `${ox}px ${oy}px`;
+      const up = oy < p.height / 2, fx = Math.min(Math.max(ox / p.width * 100, 8), 92).toFixed(1);
+      const tip = (w) => up
+        ? `polygon(${fx - w}% 0, ${+fx + w}% 0, 100% 100%, 0 100%)`
+        : `polygon(0 0, 100% 0, ${+fx + w}% 100%, ${fx - w}% 100%)`;
+      const full = 'polygon(0 0, 100% 0, 100% 100%, 0 100%)';
+      const a = { transform: 'scale(.1, .03)', clipPath: tip(8), opacity: 0 };
+      const m = { transform: 'scale(.62, .5)', clipPath: tip(30), opacity: 1 };
+      const z = { transform: 'scale(1, 1)', clipPath: full, opacity: 1 };
+      anim = open
+        ? panel.animate([{ ...a, offset: 0 }, { ...m, offset: .42 }, { ...z, offset: 1 }], { duration: 560, easing: 'cubic-bezier(.22,.9,.3,1)' })
+        : panel.animate([{ ...z, offset: 0 }, { ...m, offset: .58 }, { ...a, offset: 1 }], { duration: 460, easing: 'cubic-bezier(.5,0,.75,.3)', fill: 'forwards' });
+      return anim.finished;
+    };
+    // move focus in and out of the popup only for keyboard users; after a click or tap it would leave the button looking pressed
+    let viaKeys = false;
+    addEventListener('keydown', e => { if (e.key !== 'Escape') viaKeys = true; }, true);   // Escape alone just closes it
+    addEventListener('pointerdown', () => { viaKeys = false; }, true);
+    const show = from => {
+      load(); opener = from;
+      modal.hidden = false; document.documentElement.classList.add('bm-lock');
+      requestAnimationFrame(() => modal.classList.add('open'));
+      if (!reduce) genie(from, true).then(() => { anim && anim.cancel(); anim = null; }, () => {});
+      if (viaKeys) closeBtn.focus({ preventScroll: true });
+    };
+    const hide = async () => {
+      if (modal.hidden) return;
+      modal.classList.remove('open');
+      if (!reduce) { try { await genie(opener, false); } catch (e) {} } else await new Promise(r => setTimeout(r, 200));
+      modal.hidden = true; document.documentElement.classList.remove('bm-lock');
+      anim && anim.cancel();
+      if (opener && viaKeys) opener.focus({ preventScroll: true });
+      else if (document.activeElement && document.activeElement !== document.body && modal.contains(document.activeElement)) document.activeElement.blur();
+    };
+    document.querySelectorAll('a[href^="https://cal.com/hammad-mahmood"]').forEach(a => a.addEventListener('click', e => {
+      if (!window.Cal) return;   // fall back to the link
+      e.preventDefault(); show(a);
+    }));
+    closeBtn.addEventListener('click', hide);
+    modal.addEventListener('click', e => { if (e.target === modal) hide(); });
+    addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+  })();
+</script><script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('[data-track]');
+  if (!a) return;
+  try { fetch('/resources/t/' + a.dataset.track + '.txt?' + Date.now(), { keepalive: true, cache: 'no-store', mode: 'no-cors' }).catch(function () {}); } catch (_) {}
+}, true);
+</script>
+<script>
+  // Reels: a silent loop until you press play, then the full video with sound and controls. One plays at a time.
+  const vids = [...document.querySelectorAll('.screen video')];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) vids.forEach(v => { v.autoplay = false; v.pause(); });
+  document.querySelectorAll('.play').forEach(btn => btn.addEventListener('click', () => {
+    const v = btn.parentElement.querySelector('video');
+    vids.forEach(o => o !== v && o.pause());
+    v.poster = v.dataset.poster; v.src = v.dataset.full;
+    v.loop = false; v.muted = false; v.controls = true;
+    v.removeAttribute('aria-hidden'); v.removeAttribute('tabindex');
+    btn.remove(); v.play().catch(() => {}); v.focus();
+  }));
+  vids.forEach(v => v.addEventListener('play', () => { if (v.controls) vids.forEach(o => o !== v && o.pause()); }));
+
+  // Side by side: silent clips that only play while they are on screen.
+  const duo = [...document.querySelectorAll('.duo video')];
+  if (duo.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), {threshold: .25});
+    duo.forEach(v => io.observe(v));
+  }
+
+  document.querySelectorAll('.copy button').forEach(b => b.addEventListener('click', async () => {
+    const text = b.previousElementSibling;
+    try { await navigator.clipboard.writeText(text.textContent); b.classList.add('ok'); b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg>Copied'; }
+    catch (_) { getSelection().selectAllChildren(text); b.textContent = 'Selected'; }
+    clearTimeout(b.t); b.t = setTimeout(() => { b.classList.remove('ok'); b.textContent = 'Copy'; }, 2000);
+  }));
+</script>
+</body>
+</html>
