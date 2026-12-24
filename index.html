@@ -1688,7 +1688,7 @@
     const foot = document.querySelector('.site-foot'); let on = false;
     const add = () => { if (on) return; on = true; const j = document.createElement('script'); j.src = 'lab/spider.js?v=41'; document.body.appendChild(j); };
     if (!('IntersectionObserver' in window)) return add();
-    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); add(); } }, { rootMargin: '2000px 0px' });
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); add(); } }, { rootMargin: '5000px 0px' });
     io.observe(foot);
   })();
 </script>
