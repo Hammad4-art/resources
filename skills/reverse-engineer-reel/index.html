@@ -25,10 +25,20 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Reverse Engineer Reel (Claude skill)","description":"A free Claude skill that breaks any reel down frame by frame: the motion, the cuts, the captions and the sound. Then you rebuild the style with your own story.","url":"https://studiohammad.com/resources/skills/reverse-engineer-reel/","downloadUrl":"https://github.com/Hammad4-art/reverse-engineer-reel/releases/latest/download/reverse-engineer-reel.skill","applicationCategory":"MultimediaApplication","operatingSystem":"Claude","license":"https://opensource.org/license/mit","isAccessibleForFree":true,"image":"https://studiohammad.com/resources/skills/reverse-engineer-reel/media/og.jpg","author":{"@type":"Person","@id":"https://studiohammad.com/#hammad","name":"Hammad Mahmood"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;800&family=Indie+Flower&display=swap" rel="stylesheet">
-<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLDD4Z1xlFd2JQEk.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="https://cdn.fontshare.com/wf/TTX2Z3BF3P6Y5BQT3IV2VNOK6FL22KUT/7QYRJOI3JIMYHGY6CH7SOIFRQLZOLNJ6/KFIAZD4RUMEZIYV6FQ3T3GP5PDBDB6JY.woff2" crossorigin>
+<style>
+/* Poppins, Indie Flower (Google Fonts) and Satoshi (Fontshare). The rules live in the page so text never waits on their stylesheets. */
+@font-face{font-family:'Indie Flower';font-weight:400;font-style:normal;font-display:swap;src:url(https://fonts.gstatic.com/s/indieflower/v24/m8JVjfNVeKWVnh3QMuKkFcZVaUuH99GUDg.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Poppins';font-weight:500;font-style:normal;font-display:swap;src:url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLGT9Z1xlFd2JQEk.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Poppins';font-weight:600;font-style:normal;font-display:swap;src:url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFd2JQEk.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Poppins';font-weight:800;font-style:normal;font-display:swap;src:url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLDD4Z1xlFd2JQEk.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Satoshi';font-weight:400;font-style:normal;font-display:swap;src:url(https://cdn.fontshare.com/wf/TTX2Z3BF3P6Y5BQT3IV2VNOK6FL22KUT/7QYRJOI3JIMYHGY6CH7SOIFRQLZOLNJ6/KFIAZD4RUMEZIYV6FQ3T3GP5PDBDB6JY.woff2) format('woff2')}
+@font-face{font-family:'Satoshi';font-weight:500;font-style:normal;font-display:swap;src:url(https://cdn.fontshare.com/wf/P2LQKHE6KA6ZP4AAGN72KDWMHH6ZH3TA/ZC32TK2P7FPS5GFTL46EU6KQJA24ZYDB/7AHDUZ4A7LFLVFUIFSARGIWCRQJHISQP.woff2) format('woff2')}
+@font-face{font-family:'Satoshi';font-weight:700;font-style:normal;font-display:swap;src:url(https://cdn.fontshare.com/wf/LAFFD4SDUCDVQEXFPDC7C53EQ4ZELWQI/PXCT3G6LO6ICM5I3NTYENYPWJAECAWDD/GHM6WVH6MILNYOOCXHXB5GTSGNTMGXZR.woff2) format('woff2')}
+</style>
 <style>
   :root{
     --paper:#F7F7F7; --card:#FFFFFF; --soft:#EFEDEA; --ink:#17130F; --body:#4B4B4B; --muted:#77716B;
@@ -37,9 +47,8 @@
     --hand:"Indie Flower",cursive;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{overflow-x:clip}
-  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:100px}
-  body{position:relative;background:var(--paper);color:var(--ink);font:400 17px/1.55 "Satoshi",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  html{overflow-x:hidden;-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:100px}
+  body{position:relative;background:var(--paper);color:var(--ink);font:400 17px/1.55 "Satoshi",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
   .paper-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
   .paper-bg::before{content:"";position:absolute;inset:0;opacity:.04;background:url(../../assets/brush.svg) center top/min(1400px,140%) auto repeat-y}
   .paper-bg::after{content:"";position:absolute;inset:0;opacity:.35;
@@ -118,6 +127,7 @@
   .screen{position:relative;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:var(--ink);box-shadow:0 30px 50px -30px rgba(23,19,15,.6)}
   .motion .screen,.ai-video .screen{background:#F6F6F6;box-shadow:0 0 0 1px var(--line),0 30px 50px -30px rgba(23,19,15,.6)}
   .screen video{display:block;width:100%;height:100%;object-fit:cover}
+  .screen .film{position:absolute;inset:0;opacity:0;transition:opacity .25s ease} .screen .film.on{opacity:1}
   .play{position:absolute;inset:0;width:100%;border:0;cursor:pointer;background:none;display:flex;align-items:flex-end;justify-content:center;padding:16px;border-radius:26px}
   .play span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;padding:12px 16px 12px 12px;border-radius:13px;background:#fff;color:var(--ink);font:700 14.5px/1 "Satoshi",sans-serif;box-shadow:0 10px 22px -10px rgba(0,0,0,.6);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
   .play svg{width:17px;height:17px;color:var(--orange)}
@@ -182,8 +192,9 @@
   .side .duo video{box-shadow:0 0 0 4px #fff,0 22px 34px -20px rgba(23,19,15,.6)}
   .side .duo figcaption{pointer-events:none;position:absolute;left:50%;top:-13px;transform:translateX(-50%);margin:0;padding:7px 12px;border-radius:999px;background:#fff;color:var(--ink);font-weight:700;font-size:13.5px;line-height:1;white-space:nowrap;box-shadow:0 6px 14px -6px rgba(23,19,15,.5)}
   .side .duo figure:last-child figcaption{background:var(--ink);color:#fff}
+  .more-reels{display:flex;justify-content:center;margin-top:72px}
 /* footer: minimal, with the spider sitting on the call button */
-.foot{position:relative;overflow:hidden;margin-top:110px;padding:64px 0 40px;background:#17130F;color:#F3EDE6;border-radius:40px 40px 0 0}
+.foot{position:relative;overflow:hidden;margin-top:clamp(120px,12vw,176px);padding:64px 0 40px;background:#17130F;color:#F3EDE6;border-radius:40px 40px 0 0}
 .foot .dots{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}   /* the edge fade is drawn into the dots (see the footer script) */
 .foot .wrap{position:relative}
 .foot .ask{display:grid;grid-template-columns:1fr auto;gap:28px 40px;align-items:end}
@@ -271,8 +282,8 @@
 <body>
 <div class="paper-bg" aria-hidden="true"></div>
 <nav class="nav" aria-label="Page">
-  <a class="brand" href="../../" aria-label="Hammad Mahmood, home"><img src="../../assets/hammad.jpg" alt=""><span>HM<i></i></span></a>
-  <div class="links"><a href="../../#playbooks">Playbooks</a><a href="../../#plugins">Plugins</a><a href="../../#skills" aria-current="true">AI skills</a><a href="/articles/">Articles</a><a href="../../#about">About</a></div>
+  <a class="brand" href="../../" aria-label="Hammad Mahmood, home"><img src="../../assets/hammad-160.webp" alt=""><span>HM<i></i></span></a>
+  <div class="links"><a href="../../#playbooks">Playbooks</a><a href="../../#plugins">Plugins</a><a href="../../#skills" aria-current="true">AI Skills</a><a href="/articles/">Articles</a><a href="../../#about">About</a></div>
   <div class="go">
     <a class="li-btn" href="https://www.linkedin.com/in/hammad-mahmood/" target="_blank" rel="noopener" aria-label="Hammad on LinkedIn" data-track="linkedin"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.16-.02-2.64-1.61-2.64-1.61 0-1.86 1.26-1.86 2.56v4.92h-4z"/></svg></a>
     <a class="btn btn-primary btn-sm" href="https://cal.com/hammad-mahmood/15min" target="_blank" rel="noopener" data-track="book">Book a call</a>
@@ -293,21 +304,21 @@
     <div class="reels">
       <figure class="reel ai-video">
         <div class="screen">
-          <video src="media/ai-video-loop.mp4" poster="media/ai-video-loop.jpg" data-full="media/ai-video.mp4" data-poster="media/ai-video.jpg" width="400" height="711" muted loop playsinline autoplay preload="metadata" aria-hidden="true" tabindex="-1"></video>
+          <video src="media/ai-video-loop.mp4?v=2" poster="media/ai-video-loop-start.webp" data-full="media/ai-video.mp4" data-poster="media/ai-video.jpg" width="400" height="711" muted loop playsinline autoplay preload="metadata" aria-hidden="true" tabindex="-1"></video>
           <button class="play" type="button" aria-label="Watch my AI intro reel with sound"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg><em>Watch<i> with sound</i></em></span></button>
         </div>
         <figcaption><b>AI video</b> 30 seconds</figcaption>
       </figure>
       <figure class="reel talking-head">
         <div class="screen">
-          <video src="media/talking-head-loop.mp4" poster="media/talking-head-loop.jpg" data-full="media/talking-head.mp4" data-poster="media/talking-head.jpg" width="400" height="711" muted loop playsinline autoplay preload="metadata" aria-hidden="true" tabindex="-1"></video>
+          <video src="media/talking-head-loop.mp4?v=2" poster="media/talking-head-loop-start.webp" data-full="media/talking-head.mp4" data-poster="media/talking-head.jpg" width="400" height="711" muted loop playsinline autoplay preload="metadata" aria-hidden="true" tabindex="-1"></video>
           <button class="play" type="button" aria-label="Watch the talking head reel with sound"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg><em>Watch<i> with sound</i></em></span></button>
         </div>
         <figcaption><b>Talking head</b> 54 seconds</figcaption>
       </figure>
       <figure class="reel motion">
         <div class="screen">
-          <video src="media/motion-loop.mp4" poster="media/motion-loop.jpg" data-full="media/motion.mp4" data-poster="media/motion.jpg" width="400" height="711" muted loop playsinline autoplay preload="metadata" aria-hidden="true" tabindex="-1"></video>
+          <video src="media/motion-loop.mp4?v=2" poster="media/motion-loop-start.webp" data-full="media/motion.mp4" data-poster="media/motion.jpg" width="400" height="711" muted loop playsinline autoplay preload="metadata" aria-hidden="true" tabindex="-1"></video>
           <button class="play" type="button" aria-label="Watch the motion reel with sound"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg><em>Watch<i> with sound</i></em></span></button>
         </div>
         <figcaption><b>Motion</b> 38 seconds</figcaption>
@@ -319,11 +330,11 @@
     <h2>It watches a reel the way an editor does</h2>
     <p class="sub">These reels inspired mine. The skill lays a reel out in frames like this, then reads what repeats.</p>
     <div class="ref"><p><b>Bomi, Aslani, Render.rrush and Hamza Fareed</b> Inspired my AI intro reel</p></div>
-    <div class="strip" role="img" aria-label="Two frames each from reels by Bomi, Aslani, Render.rrush and Hamza Fareed"><div class="cell"><i style="background-image:url(media/strip-intro.jpg);background-position:0.000% 0"></i><span>Bomi</span></div><div class="cell"><i style="background-image:url(media/strip-intro.jpg);background-position:14.286% 0"></i><span>Bomi</span></div><div class="cell"><i style="background-image:url(media/strip-intro.jpg);background-position:28.571% 0"></i><span>Aslani</span></div><div class="cell"><i style="background-image:url(media/strip-intro.jpg);background-position:42.857% 0"></i><span>Aslani</span></div><div class="cell"><i style="background-image:url(media/strip-intro.jpg);background-position:57.143% 0"></i><span>Render.rrush</span></div><div class="cell"><i style="background-image:url(media/strip-intro.jpg);background-position:71.429% 0"></i><span>Render.rrush</span></div><div class="cell"><i style="background-image:url(media/strip-intro.jpg);background-position:85.714% 0"></i><span>Hamza</span></div><div class="cell"><i style="background-image:url(media/strip-intro.jpg);background-position:100.000% 0"></i><span>Hamza</span></div></div>
+    <div class="strip" role="img" aria-label="Two frames each from reels by Bomi, Aslani, Render.rrush and Hamza Fareed"><div class="cell"><i style="background-image:url(media/strip-intro.webp);background-position:0.000% 0"></i><span>Bomi</span></div><div class="cell"><i style="background-image:url(media/strip-intro.webp);background-position:14.286% 0"></i><span>Bomi</span></div><div class="cell"><i style="background-image:url(media/strip-intro.webp);background-position:28.571% 0"></i><span>Aslani</span></div><div class="cell"><i style="background-image:url(media/strip-intro.webp);background-position:42.857% 0"></i><span>Aslani</span></div><div class="cell"><i style="background-image:url(media/strip-intro.webp);background-position:57.143% 0"></i><span>Render.rrush</span></div><div class="cell"><i style="background-image:url(media/strip-intro.webp);background-position:71.429% 0"></i><span>Render.rrush</span></div><div class="cell"><i style="background-image:url(media/strip-intro.webp);background-position:85.714% 0"></i><span>Hamza</span></div><div class="cell"><i style="background-image:url(media/strip-intro.webp);background-position:100.000% 0"></i><span>Hamza</span></div></div>
     <div class="ref"><p><b>Tohid Golkar</b> Inspired my motion reel</p><a href="https://www.instagram.com/reel/DgXwbgDIaEp/" target="_blank" rel="noopener">Watch the original</a></div>
-    <div class="strip" role="img" aria-label="Eight frames from Tohid Golkar's 28 years of design reel"><div class="cell"><i style="background-image:url(media/strip-tohid.jpg);background-position:0.000% 0"></i><span>0:02</span></div><div class="cell"><i style="background-image:url(media/strip-tohid.jpg);background-position:14.286% 0"></i><span>0:06</span></div><div class="cell"><i style="background-image:url(media/strip-tohid.jpg);background-position:28.571% 0"></i><span>0:10</span></div><div class="cell"><i style="background-image:url(media/strip-tohid.jpg);background-position:42.857% 0"></i><span>0:14</span></div><div class="cell"><i style="background-image:url(media/strip-tohid.jpg);background-position:57.143% 0"></i><span>0:18</span></div><div class="cell"><i style="background-image:url(media/strip-tohid.jpg);background-position:71.429% 0"></i><span>0:22</span></div><div class="cell"><i style="background-image:url(media/strip-tohid.jpg);background-position:85.714% 0"></i><span>0:25</span></div><div class="cell"><i style="background-image:url(media/strip-tohid.jpg);background-position:100.000% 0"></i><span>0:29</span></div></div>
+    <div class="strip" role="img" aria-label="Eight frames from Tohid Golkar's 28 years of design reel"><div class="cell"><i style="background-image:url(media/strip-tohid.webp);background-position:0.000% 0"></i><span>0:02</span></div><div class="cell"><i style="background-image:url(media/strip-tohid.webp);background-position:14.286% 0"></i><span>0:06</span></div><div class="cell"><i style="background-image:url(media/strip-tohid.webp);background-position:28.571% 0"></i><span>0:10</span></div><div class="cell"><i style="background-image:url(media/strip-tohid.webp);background-position:42.857% 0"></i><span>0:14</span></div><div class="cell"><i style="background-image:url(media/strip-tohid.webp);background-position:57.143% 0"></i><span>0:18</span></div><div class="cell"><i style="background-image:url(media/strip-tohid.webp);background-position:71.429% 0"></i><span>0:22</span></div><div class="cell"><i style="background-image:url(media/strip-tohid.webp);background-position:85.714% 0"></i><span>0:25</span></div><div class="cell"><i style="background-image:url(media/strip-tohid.webp);background-position:100.000% 0"></i><span>0:29</span></div></div>
     <div class="ref"><p><b>Arshman Khalid</b> Inspired my talking head reel</p><a href="https://www.instagram.com/p/DfjiRwPOxa3/" target="_blank" rel="noopener">Watch the original</a></div>
-    <div class="strip" role="img" aria-label="Eight frames from Arshman Khalid's split screen reel"><div class="cell"><i style="background-image:url(media/strip-arshman.jpg);background-position:0.000% 0"></i><span>0:03</span></div><div class="cell"><i style="background-image:url(media/strip-arshman.jpg);background-position:14.286% 0"></i><span>0:10</span></div><div class="cell"><i style="background-image:url(media/strip-arshman.jpg);background-position:28.571% 0"></i><span>0:17</span></div><div class="cell"><i style="background-image:url(media/strip-arshman.jpg);background-position:42.857% 0"></i><span>0:24</span></div><div class="cell"><i style="background-image:url(media/strip-arshman.jpg);background-position:57.143% 0"></i><span>0:31</span></div><div class="cell"><i style="background-image:url(media/strip-arshman.jpg);background-position:71.429% 0"></i><span>0:38</span></div><div class="cell"><i style="background-image:url(media/strip-arshman.jpg);background-position:85.714% 0"></i><span>0:45</span></div><div class="cell"><i style="background-image:url(media/strip-arshman.jpg);background-position:100.000% 0"></i><span>0:50</span></div></div>
+    <div class="strip" role="img" aria-label="Eight frames from Arshman Khalid's split screen reel"><div class="cell"><i style="background-image:url(media/strip-arshman.webp);background-position:0.000% 0"></i><span>0:03</span></div><div class="cell"><i style="background-image:url(media/strip-arshman.webp);background-position:14.286% 0"></i><span>0:10</span></div><div class="cell"><i style="background-image:url(media/strip-arshman.webp);background-position:28.571% 0"></i><span>0:17</span></div><div class="cell"><i style="background-image:url(media/strip-arshman.webp);background-position:42.857% 0"></i><span>0:24</span></div><div class="cell"><i style="background-image:url(media/strip-arshman.webp);background-position:57.143% 0"></i><span>0:31</span></div><div class="cell"><i style="background-image:url(media/strip-arshman.webp);background-position:71.429% 0"></i><span>0:38</span></div><div class="cell"><i style="background-image:url(media/strip-arshman.webp);background-position:85.714% 0"></i><span>0:45</span></div><div class="cell"><i style="background-image:url(media/strip-arshman.webp);background-position:100.000% 0"></i><span>0:50</span></div></div>
     <div class="reads">
       <div><h3>Cuts</h3><p>Every cut, its time, and how long each shot stays.</p></div>
       <div><h3>Captions</h3><p>The style, the timing, and how the words move.</p></div>
@@ -348,7 +359,7 @@
       </div></li>
       <li><span class="n">3</span><h3>Want AI video in it?<span class="opt">Optional</span></h3><div>
         <p>My intro reel is my AI avatar, made in Higgsfield. Connect Higgsfield, ImagineArt or any video model you like, and Claude can make the clips for your version too.</p>
-        <div class="tools"><a href="https://higgsfield.ai/mcp" target="_blank" rel="noopener"><img src="media/higgsfield.png" alt="">Higgsfield</a><a href="https://www.imagine.art/mcp" target="_blank" rel="noopener"><img src="media/imagineart.png" alt="">ImagineArt</a></div>
+        <div class="tools"><a href="https://higgsfield.ai/mcp" target="_blank" rel="noopener"><img loading="lazy" src="media/higgsfield.webp" alt="">Higgsfield</a><a href="https://www.imagine.art/mcp" target="_blank" rel="noopener"><img loading="lazy" src="media/imagineart.webp" alt="">ImagineArt</a></div>
         <p>They use their own paid credits. The skill shows you the cost and waits for your OK.</p>
       </div></li>
       <li><span class="n">4</span><h3>Make it yours</h3><div>
@@ -362,10 +373,11 @@
     <h2>The inspiration and mine</h2>
     <p class="sub">I took the style from reels I love and told my own story.</p>
     <div class="pairs">
-      <div class="pair" role="group" aria-label="AI video: Bomi, then mine"><div class="duo"><figure><video src="media/pair-bomi.mp4" poster="media/pair-bomi.jpg" width="360" height="640" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><figcaption>Bomi</figcaption></figure><figure><a href="https://www.instagram.com/hammad.dezign/reels/" target="_blank" rel="noopener" data-track="instagram" aria-label="See my reels on Instagram (AI video)"><video src="media/pair-ai-video.mp4" poster="media/pair-ai-video.jpg" width="360" height="640" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></a><figcaption>Mine</figcaption></figure></div></div>
-      <div class="pair" role="group" aria-label="Talking head: Arshman Khalid, then mine"><div class="duo"><figure><video src="media/pair-arshman.mp4" poster="media/pair-arshman.jpg" width="360" height="640" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><figcaption>Arshman Khalid</figcaption></figure><figure><a href="https://www.instagram.com/hammad.dezign/reels/" target="_blank" rel="noopener" data-track="instagram" aria-label="See my reels on Instagram (Talking head)"><video src="media/pair-talking-head.mp4" poster="media/pair-talking-head.jpg" width="360" height="640" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></a><figcaption>Mine</figcaption></figure></div></div>
-      <div class="pair" role="group" aria-label="Motion: Tohid Golkar, then mine"><div class="duo"><figure><video src="media/pair-tohid.mp4" poster="media/pair-tohid.jpg" width="360" height="640" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><figcaption>Tohid Golkar</figcaption></figure><figure><a href="https://www.instagram.com/hammad.dezign/reels/" target="_blank" rel="noopener" data-track="instagram" aria-label="See my reels on Instagram (Motion)"><video src="media/pair-motion.mp4" poster="media/pair-motion.jpg" width="360" height="640" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></a><figcaption>Mine</figcaption></figure></div></div>
+      <div class="pair" role="group" aria-label="AI video: Bomi, then mine"><div class="duo"><figure><video src="media/pair-bomi.mp4" poster="media/pair-bomi-start.webp" width="360" height="640" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><figcaption>Bomi</figcaption></figure><figure><a href="https://www.instagram.com/hammad.dezign/reels/" target="_blank" rel="noopener" data-track="instagram" aria-label="See my reels on Instagram (AI video)"><video src="media/pair-ai-video.mp4?v=2" poster="media/pair-ai-video-start.webp" width="360" height="640" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></a><figcaption>Mine</figcaption></figure></div></div>
+      <div class="pair" role="group" aria-label="Talking head: Arshman Khalid, then mine"><div class="duo"><figure><video src="media/pair-arshman.mp4" poster="media/pair-arshman-start.webp" width="360" height="640" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><figcaption>Arshman Khalid</figcaption></figure><figure><a href="https://www.instagram.com/hammad.dezign/reels/" target="_blank" rel="noopener" data-track="instagram" aria-label="See my reels on Instagram (Talking head)"><video src="media/pair-talking-head.mp4" poster="media/pair-talking-head-start.webp" width="360" height="640" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></a><figcaption>Mine</figcaption></figure></div></div>
+      <div class="pair" role="group" aria-label="Motion: Tohid Golkar, then mine"><div class="duo"><figure><video src="media/pair-tohid.mp4" poster="media/pair-tohid-start.webp" width="360" height="640" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><figcaption>Tohid Golkar</figcaption></figure><figure><a href="https://www.instagram.com/hammad.dezign/reels/" target="_blank" rel="noopener" data-track="instagram" aria-label="See my reels on Instagram (Motion)"><video src="media/pair-motion.mp4" poster="media/pair-motion-start.webp" width="360" height="640" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></a><figcaption>Mine</figcaption></figure></div></div>
     </div>
+    <div class="more-reels"><a class="btn btn-light" href="https://www.instagram.com/hammad.dezign/reels/" target="_blank" rel="noopener" data-track="instagram">See all my reels <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   </section>
 </main>
 <footer class="foot"><canvas class="dots" aria-hidden="true"></canvas><div class="wrap">
@@ -376,12 +388,12 @@
     <div class="two">
       <div class="cta-wrap">
         <div class="sp" aria-hidden="true"><i class="sp-leg l"></i><i class="sp-leg r"></i><i class="sp-body"></i><i class="sp-head"></i></div>
-        <a class="book-btn" href="../../#folders"><img src="../../assets/hammad.jpg" alt=""><span>Get the free stuff</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="book-btn" href="../../#folders"><img src="../../assets/hammad-160.webp" alt=""><span>Get the free stuff</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
   </div>
   <div class="bottom">
-    <div><a href="../../#playbooks">Playbooks</a><a href="../../#plugins">Plugins</a><a href="../../#skills">AI skills</a><a href="/articles/">Articles</a><a href="../../#about">About</a><a href="https://www.linkedin.com/in/hammad-mahmood/" target="_blank" rel="noopener" data-track="linkedin">LinkedIn</a><a href="https://www.instagram.com/hammad.dezign/" target="_blank" rel="noopener">Instagram</a></div>
+    <div><a href="../../#playbooks">Playbooks</a><a href="../../#plugins">Plugins</a><a href="../../#skills">AI Skills</a><a href="/articles/">Articles</a><a href="../../#about">About</a><a href="https://www.linkedin.com/in/hammad-mahmood/" target="_blank" rel="noopener" data-track="linkedin">LinkedIn</a><a href="https://www.instagram.com/hammad.dezign/" target="_blank" rel="noopener">Instagram</a></div>
     <span>&copy; 2026 Hammad Mahmood</span>
   </div>
 </div></footer>
@@ -450,7 +462,7 @@
 <div class="bm" id="bookModal" hidden role="dialog" aria-modal="true" aria-label="Book a 15 minute call">
   <div class="bm-panel">
     <div class="bm-head">
-      <div class="bm-title"><img src="/resources/assets/hammad.jpg" alt=""><span>Book a 15 min call</span></div>
+      <div class="bm-title"><img src="/resources/assets/hammad-160.webp" alt=""><span>Book a 15 min call</span></div>
       <button type="button" class="bm-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="bm-body">
@@ -475,7 +487,13 @@
       const watch = new MutationObserver(() => { const f = document.querySelector('#calInline iframe'); if (f) { watch.disconnect(); f.addEventListener('load', () => setTimeout(() => modal.classList.add('ready'), 3500)); } });
       watch.observe(document.getElementById('calInline'), { childList: true, subtree: true });
     };
-    addEventListener('load', () => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(load, { timeout: 2000 }) : load()), 600));
+    // The calendar is heavy, so it stays out of the way of the first seconds. It loads when someone reaches for a booking button,
+    // or by itself once the page has been open 5 seconds and the visitor has stopped scrolling for a moment.
+    document.querySelectorAll('a[href^="https://cal.com/hammad-mahmood"]').forEach(a => ['pointerenter', 'touchstart', 'focus'].forEach(ev => a.addEventListener(ev, load, { once: true, passive: true })));
+    addEventListener('load', () => setTimeout(() => {
+      let still; const rest = () => { clearTimeout(still); if (loaded) return removeEventListener('scroll', rest); still = setTimeout(load, 1200); };
+      addEventListener('scroll', rest, { passive: true }); rest();
+    }, 5000));
 
     // Genie: the panel pours out of the button that opened it and folds back into it on close.
     // It scales from the button's own position, so the motion always heads straight for the button.
@@ -539,24 +557,39 @@ document.addEventListener('click', function (e) {
 }, true);
 </script>
 <script>
-  // Reels: a silent loop until you press play, then the full video with sound and controls. One plays at a time.
-  const vids = [...document.querySelectorAll('.screen video')];
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) vids.forEach(v => { v.autoplay = false; v.pause(); });
+  // Reels: silent loops while they are on screen. Press play and the full video, with sound and controls, is laid over the loop
+  // the moment it is ready, so there is never a blank frame. One plays at a time.
+  const loops = [...document.querySelectorAll('.screen video')], calm = matchMedia('(prefers-reduced-motion: reduce)').matches, films = [];
+  const roll = v => { if (!calm && !v.dataset.off && !films.some(f => !f.paused)) v.play().catch(() => {}); };
+  if (calm) loops.forEach(v => { v.autoplay = false; v.pause(); });
+  const seen = new Set();
+  const lio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { seen.add(e.target); roll(e.target); } else { seen.delete(e.target); e.target.pause(); } }), {threshold: .15});
+  loops.forEach(v => lio.observe(v));
   document.querySelectorAll('.play').forEach(btn => btn.addEventListener('click', () => {
-    const v = btn.parentElement.querySelector('video');
-    vids.forEach(o => o !== v && o.pause());
-    v.poster = v.dataset.poster; v.src = v.dataset.full;
-    v.loop = false; v.muted = false; v.controls = true;
-    v.removeAttribute('aria-hidden'); v.removeAttribute('tabindex');
-    btn.remove(); v.play().catch(() => {}); v.focus();
+    if (btn.dataset.busy) return; btn.dataset.busy = 1;
+    const loop = btn.parentElement.querySelector('video'), film = document.createElement('video');
+    film.className = 'film'; film.playsInline = true; film.preload = 'auto'; film.width = 400; film.height = 711;
+    film.setAttribute('aria-label', btn.getAttribute('aria-label').replace('Watch ', '')); film.src = loop.dataset.full;
+    films.push(film); btn.querySelector('em').textContent = 'Loading';
+    film.addEventListener('play', () => { films.forEach(o => o !== film && o.pause()); loops.forEach(o => o !== loop && o.pause()); });
+    for (const ev of ['pause', 'ended']) film.addEventListener(ev, () => setTimeout(() => seen.forEach(roll), 0));
+    film.addEventListener('playing', () => { film.classList.add('on'); film.controls = true; loop.dataset.off = 1; loop.pause(); btn.remove(); film.focus({preventScroll: true}); }, {once: true});
+    film.addEventListener('error', () => { film.remove(); films.splice(films.indexOf(film), 1); delete btn.dataset.busy; btn.querySelector('em').textContent = 'Try again'; });
+    loop.after(film);
+    film.play().catch(() => { film.classList.add('on'); film.controls = true; btn.remove(); });   // if the browser refuses, show the player
   }));
-  vids.forEach(v => v.addEventListener('play', () => { if (v.controls) vids.forEach(o => o !== v && o.pause()); }));
 
-  // Side by side: silent clips that only play while they are on screen.
-  const duo = [...document.querySelectorAll('.duo video')];
-  if (duo.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), {threshold: .25});
-    duo.forEach(v => io.observe(v));
+  // Side by side: silent clips, fetched a little early. The two in a pair start together and only play while on screen.
+  const pairs = [...document.querySelectorAll('.pair')];
+  if (pairs.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const both = p => [...p.querySelectorAll('video')];
+    const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { near.unobserve(e.target); both(e.target).forEach(v => { v.preload = 'auto'; }); } }), {rootMargin: '900px 0px'});
+    const go = p => { const vs = both(p); if (p.dataset.on && vs.every(v => v.readyState > 2)) vs.forEach(v => v.play().catch(() => {})); };
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.dataset.on = 1; both(e.target).forEach(v => { v.preload = 'auto'; }); go(e.target); setTimeout(() => { if (e.target.dataset.on) both(e.target).forEach(v => v.play().catch(() => {})); }, 1500); }
+      else { delete e.target.dataset.on; both(e.target).forEach(v => v.pause()); }
+    }), {threshold: .2});
+    pairs.forEach(p => { near.observe(p); io.observe(p); both(p).forEach(v => v.addEventListener('canplay', () => go(p))); });
   }
 
   document.querySelectorAll('.copy button').forEach(b => b.addEventListener('click', async () => {

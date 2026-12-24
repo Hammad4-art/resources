@@ -265,10 +265,21 @@
  ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preload" as="image" type="image/webp" href="assets/hammad-cutout.webp" fetchpriority="high">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;800&family=Indie+Flower&display=swap" rel="stylesheet">
-<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLDD4Z1xlFd2JQEk.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="https://cdn.fontshare.com/wf/TTX2Z3BF3P6Y5BQT3IV2VNOK6FL22KUT/7QYRJOI3JIMYHGY6CH7SOIFRQLZOLNJ6/KFIAZD4RUMEZIYV6FQ3T3GP5PDBDB6JY.woff2" crossorigin>
+<style>
+/* Poppins, Indie Flower (Google Fonts) and Satoshi (Fontshare). The rules live in the page so text never waits on their stylesheets. */
+@font-face{font-family:'Indie Flower';font-weight:400;font-style:normal;font-display:swap;src:url(https://fonts.gstatic.com/s/indieflower/v24/m8JVjfNVeKWVnh3QMuKkFcZVaUuH99GUDg.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Poppins';font-weight:500;font-style:normal;font-display:swap;src:url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLGT9Z1xlFd2JQEk.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Poppins';font-weight:600;font-style:normal;font-display:swap;src:url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFd2JQEk.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Poppins';font-weight:800;font-style:normal;font-display:swap;src:url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLDD4Z1xlFd2JQEk.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Satoshi';font-weight:400;font-style:normal;font-display:swap;src:url(https://cdn.fontshare.com/wf/TTX2Z3BF3P6Y5BQT3IV2VNOK6FL22KUT/7QYRJOI3JIMYHGY6CH7SOIFRQLZOLNJ6/KFIAZD4RUMEZIYV6FQ3T3GP5PDBDB6JY.woff2) format('woff2')}
+@font-face{font-family:'Satoshi';font-weight:500;font-style:normal;font-display:swap;src:url(https://cdn.fontshare.com/wf/P2LQKHE6KA6ZP4AAGN72KDWMHH6ZH3TA/ZC32TK2P7FPS5GFTL46EU6KQJA24ZYDB/7AHDUZ4A7LFLVFUIFSARGIWCRQJHISQP.woff2) format('woff2')}
+@font-face{font-family:'Satoshi';font-weight:700;font-style:normal;font-display:swap;src:url(https://cdn.fontshare.com/wf/LAFFD4SDUCDVQEXFPDC7C53EQ4ZELWQI/PXCT3G6LO6ICM5I3NTYENYPWJAECAWDD/GHM6WVH6MILNYOOCXHXB5GTSGNTMGXZR.woff2) format('woff2')}
+</style>
 <style>
   :root{
     --paper:#F7F7F7; --card:#FFFFFF; --soft:#EFEDEA; --ink:#17130F; --body:#4B4B4B; --muted:#77716B;
@@ -439,8 +450,8 @@
   .folder .files{position:absolute;z-index:0;right:24px;top:-14px;width:62%;height:118px;pointer-events:none}
   .file{position:absolute;bottom:0;display:block;border:2px solid #fff;box-shadow:0 10px 20px -8px rgba(0,0,0,.75);transform:var(--rest);transition:transform .55s cubic-bezier(.2,.9,.3,1.25)}
   .folder:hover .file,.folder:focus-visible .file{transform:var(--fan)}
-  .file.bk{width:74px;height:101px;border-radius:4px;background:url(assets/playbook-cover.jpg) center/cover;box-shadow:3px 3px 0 #E9E3DB,5px 5px 0 #fff,0 12px 20px -8px rgba(0,0,0,.75)}
-  .file.bk.film{background-image:url(assets/film-playbook-cover.jpg)}
+  .file.bk{width:74px;height:101px;border-radius:4px;background:url(assets/playbook-cover-thumb.webp) center/cover;box-shadow:3px 3px 0 #E9E3DB,5px 5px 0 #fff,0 12px 20px -8px rgba(0,0,0,.75)}
+  .file.bk.film{background-image:url(assets/film-playbook-cover-thumb.webp)}
   .bk.b1{left:19%;--rest:rotate(-8deg);--fan:translate(-26px,-20px) rotate(-14deg)}
   .bk.b2{left:45%;--rest:rotate(7deg);--fan:translate(24px,-26px) rotate(11deg);transition-delay:.04s}
   .file.ic{width:52px;height:52px;border-radius:15px;overflow:hidden;background:#fff}
@@ -460,16 +471,16 @@
   .file.md::after{content:"";position:absolute;left:8px;right:12px;top:34px;height:44px;background:repeating-linear-gradient(180deg,rgba(255,255,255,.22) 0 2px,transparent 2px 9px)}
   .md.m1{left:18%;--rest:rotate(-7deg);--fan:translate(-26px,-34px) rotate(-13deg)}
   .md.m2{left:46%;--rest:rotate(6deg);--fan:translate(24px,-42px) rotate(11deg);transition-delay:.04s}
-  .file.rl{width:62px;height:110px;border-radius:9px;background:#17130F url(skills/reverse-engineer-reel/media/talking-head.jpg) center/cover}
+  .file.rl{width:62px;height:110px;border-radius:9px;background:#17130F url(skills/reverse-engineer-reel/media/talking-head-thumb.webp) center/cover}
   /* heading on the left, two folders a row on the right */
   @media (min-width:901px){
     #folders{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,4vw,56px);align-items:start}
-    #folders .sec-head{margin:26px 0 0;position:sticky;top:120px}
+    #folders .sec-head{margin:26px 0 0}
     #folders .sec-head h2{font-size:clamp(34px,3.5vw,44px);line-height:1.08}
     .folders{grid-template-columns:repeat(2,clamp(250px,22.4vw,290px))}
   }
   @media (min-width:901px) and (max-width:1100px){#folders{padding-left:40px;padding-right:40px} .folders{column-gap:16px}}
-  .file.rl.r2{background-image:url(skills/reverse-engineer-reel/media/motion.jpg)}
+  .file.rl.r2{background-image:url(skills/reverse-engineer-reel/media/motion-thumb.webp)}
   .rl.r1{left:24%;--rest:rotate(-7deg);--fan:translate(-24px,-22px) rotate(-13deg)}
   .rl.r2{left:48%;--rest:rotate(7deg);--fan:translate(24px,-28px) rotate(12deg);transition-delay:.04s}
   .f-yellow{--top:#FFE56B;--bot:#F5CB1F;color:var(--ink)}
@@ -828,11 +839,11 @@
 <div class="paper-bg" aria-hidden="true"></div>
 
 <nav class="nav" aria-label="Page">
-  <a class="brand" href="#top" aria-label="Hammad Mahmood, back to top"><img src="assets/hammad.jpg" alt=""><span>HM<i></i></span></a>
+  <a class="brand" href="#top" aria-label="Hammad Mahmood, back to top"><img src="assets/hammad-160.webp" alt=""><span>HM<i></i></span></a>
   <div class="links">
     <a href="#playbooks">Playbooks</a>
     <a href="#plugins">Plugins</a>
-    <a href="#skills">AI skills</a>
+    <a href="#skills">AI Skills</a>
     <a href="#articles">Articles</a>
     <a href="#about">About</a>
   </div>
@@ -859,7 +870,7 @@
       <div class="sunglow" aria-hidden="true"></div>
       <i class="ripple" aria-hidden="true"></i>
       <div class="sun" aria-hidden="true"></div>
-      <img class="me" src="assets/hammad-cutout.webp" alt="Hammad Mahmood smiling, in a pink striped shirt" width="900" height="884">
+      <img class="me" fetchpriority="high" src="assets/hammad-cutout.webp" alt="Hammad Mahmood smiling, in a pink striped shirt" width="900" height="884">
       <div class="birds" aria-hidden="true">
         <svg class="bird" viewBox="0 0 40 20"><path d="M1 12C8 4 15 5 20 13 25 5 32 4 39 12 31 9 25 11 20 17 15 11 9 9 1 12Z" fill="currentColor"/></svg>
         <svg class="bird" viewBox="0 0 40 20"><path d="M1 12C8 4 15 5 20 13 25 5 32 4 39 12 31 9 25 11 20 17 15 11 9 9 1 12Z" fill="currentColor"/></svg>
@@ -931,7 +942,7 @@
         <div class="book">
           <div class="pages"></div>
           <div class="cover">
-            <div class="front"><img src="assets/playbook-cover.jpg" alt="Cover of the Design System Playbook, Vol. 01"></div>
+            <div class="front"><img loading="lazy" src="assets/playbook-cover.webp" alt="Cover of the Design System Playbook, Vol. 01"></div>
             <div class="back"></div>
           </div>
         </div>
@@ -968,7 +979,7 @@
         <div class="book">
           <div class="pages"></div>
           <div class="cover">
-            <div class="front"><img src="assets/film-playbook-cover.jpg" alt="Cover of The AI Short Film Playbook"></div>
+            <div class="front"><img loading="lazy" src="assets/film-playbook-cover.webp" alt="Cover of The AI Short Film Playbook"></div>
             <div class="back"></div>
           </div>
         </div>
@@ -1013,9 +1024,9 @@
     </div>
     <div class="feature">
       <a class="duo" href="skills/reverse-engineer-reel/" aria-label="See the reels I made with the Reverse Engineer Reel skill">
-        <video src="skills/reverse-engineer-reel/media/ai-video-loop.mp4" poster="skills/reverse-engineer-reel/media/ai-video-loop.jpg" width="400" height="711" muted loop playsinline preload="none" data-loop></video>
-        <video src="skills/reverse-engineer-reel/media/talking-head-loop.mp4" poster="skills/reverse-engineer-reel/media/talking-head-loop.jpg" width="400" height="711" muted loop playsinline preload="none" data-loop></video>
-        <video src="skills/reverse-engineer-reel/media/motion-loop.mp4" poster="skills/reverse-engineer-reel/media/motion-loop.jpg" width="400" height="711" muted loop playsinline preload="none" data-loop></video>
+        <video src="skills/reverse-engineer-reel/media/ai-video-loop.mp4?v=2" poster="skills/reverse-engineer-reel/media/ai-video-loop-start.webp" width="400" height="711" muted loop playsinline preload="none" data-loop></video>
+        <video src="skills/reverse-engineer-reel/media/talking-head-loop.mp4?v=2" poster="skills/reverse-engineer-reel/media/talking-head-loop-start.webp" width="400" height="711" muted loop playsinline preload="none" data-loop></video>
+        <video src="skills/reverse-engineer-reel/media/motion-loop.mp4?v=2" poster="skills/reverse-engineer-reel/media/motion-loop-start.webp" width="400" height="711" muted loop playsinline preload="none" data-loop></video>
       </a>
       <article class="pitch">
         <div class="top"><span class="meta">Reverse Engineer Reel</span></div>
@@ -1138,15 +1149,15 @@
         </ul>
       </div>
       <div class="badge-stage" id="badgeStage">
-        <span class="sticker sf s-kakashi" aria-hidden="true"><img src="assets/sticker-kakashi.webp" alt=""></span>
-        <span class="sticker sf s-ichigo" aria-hidden="true"><img src="assets/sticker-ichigo.webp" alt=""></span>
-        <span class="sticker sf s-l" aria-hidden="true"><img src="assets/sticker-l.webp" alt=""></span>
-        <span class="sticker sf s-minato" aria-hidden="true"><img src="assets/sticker-minato.webp" alt=""></span>
+        <span class="sticker sf s-kakashi" aria-hidden="true"><img loading="lazy" src="assets/sticker-kakashi.webp" alt=""></span>
+        <span class="sticker sf s-ichigo" aria-hidden="true"><img loading="lazy" src="assets/sticker-ichigo.webp" alt=""></span>
+        <span class="sticker sf s-l" aria-hidden="true"><img loading="lazy" src="assets/sticker-l.webp" alt=""></span>
+        <span class="sticker sf s-minato" aria-hidden="true"><img loading="lazy" src="assets/sticker-minato.webp" alt=""></span>
         <span class="sticker sb s-ball" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#F07A1F"/><g fill="none" stroke="#3A1C08" stroke-width="3.5"><circle cx="50" cy="50" r="44"/><path d="M6 50h88M50 6v88"/><path d="M20 18c15 16 15 48 0 64M80 18c-15 16-15 48 0 64"/></g></svg></span>
         <span class="sticker sb s-padel" aria-hidden="true"><svg viewBox="0 0 100 130"><rect x="43" y="84" width="14" height="40" rx="6" fill="#17130F"/><rect x="41" y="84" width="18" height="7" rx="3" fill="#FE5900"/><path d="M50 4c24 0 40 17 40 40 0 22-16 36-32 42h-16C26 80 10 66 10 44 10 21 26 4 50 4z" fill="#2563EB"/><path d="M50 12c19 0 32 14 32 32 0 18-13 30-28 34h-8C31 74 18 62 18 44c0-18 13-32 32-32z" fill="none" stroke="#fff" stroke-width="2" opacity=".55"/><g fill="#fff" opacity=".85"><circle cx="38" cy="30" r="3"/><circle cx="50" cy="30" r="3"/><circle cx="62" cy="30" r="3"/><circle cx="32" cy="42" r="3"/><circle cx="44" cy="42" r="3"/><circle cx="56" cy="42" r="3"/><circle cx="68" cy="42" r="3"/><circle cx="38" cy="54" r="3"/><circle cx="50" cy="54" r="3"/><circle cx="62" cy="54" r="3"/><circle cx="50" cy="66" r="3"/></g></svg></span>
-        <span class="sticker sb s-tt" aria-hidden="true"><img src="assets/sticker-tt.webp" alt=""></span>
-        <span class="sticker sb s-cam" aria-hidden="true"><img src="assets/sticker-camera.webp" alt=""></span>
-        <span class="sticker sb s-make" aria-hidden="true"><img src="assets/sticker-creator.webp" alt=""></span>
+        <span class="sticker sb s-tt" aria-hidden="true"><img loading="lazy" src="assets/sticker-tt.webp" alt=""></span>
+        <span class="sticker sb s-cam" aria-hidden="true"><img loading="lazy" src="assets/sticker-camera.webp" alt=""></span>
+        <span class="sticker sb s-make" aria-hidden="true"><img loading="lazy" src="assets/sticker-creator.webp" alt=""></span>
         <div class="swing">
           <div class="strap"><span>HAMMAD MAHMOOD · HAMMAD MAHMOOD</span></div>
           <div class="clip"></div>
@@ -1154,16 +1165,16 @@
             <div class="spin" id="spin">
               <div class="face front">
                 <div class="photo">
-                  <img src="assets/hammad-badge-laptop.jpg" alt="Hammad Mahmood working on his laptop by a rainy window" draggable="false">
+                  <img loading="lazy" src="assets/hammad-badge-laptop.webp" alt="Hammad Mahmood working on his laptop by a rainy window" draggable="false">
                   <div class="holo"></div>
                   <div class="id"><div class="name">Hammad<br>Mahmood</div><div class="role">Senior Product Designer</div></div>
-                  <span class="yrs" aria-hidden="true"><i class="rim"></i><i class="skin"><em>★★★</em><b>6+</b><small>YEARS</small></i><img class="yrs-flat" src="assets/yrs-6.png" alt=""></span>
+                  <span class="yrs" aria-hidden="true"><i class="rim"></i><i class="skin"><em>★★★</em><b>6+</b><small>YEARS</small></i><img class="yrs-flat" loading="lazy" src="assets/yrs-6.webp" alt=""></span>
                 </div>
                 <div class="glare"></div>
               </div>
               <div class="face back">
                 <div class="photo">
-                  <img src="assets/hammad-badge-back.jpg" alt="Hammad Mahmood in a dark shalwar kameez" draggable="false">
+                  <img loading="lazy" src="assets/hammad-badge-back.webp" alt="Hammad Mahmood in a dark shalwar kameez" draggable="false">
                   <div class="holo"></div>
                   <div class="id"><div class="hand">off the clock</div><div class="role">Padel, table tennis, basketball, a camera and way too much anime</div></div>
                 </div>
@@ -1192,14 +1203,14 @@
       </div>
       <div class="cta-wrap" id="ctaWrap">
         <!-- Booking: free Cal.com, 15 min call -->
-        <a class="btn btn-light book-btn" id="bookBtn" href="https://cal.com/hammad-mahmood/15min" target="_blank" rel="noopener" data-book data-track="book"><img src="assets/hammad.jpg" alt=""><span class="lbl">Book a call with me</span>
+        <a class="btn btn-light book-btn" id="bookBtn" href="https://cal.com/hammad-mahmood/15min" target="_blank" rel="noopener" data-book data-track="book"><img src="assets/hammad-160.webp" alt=""><span class="lbl">Book a call with me</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
 
     <div class="bottom">
       <div class="me-row">
-        <span class="ringed"><img src="assets/hammad.jpg" alt=""></span>
+        <span class="ringed"><img src="assets/hammad-160.webp" alt=""></span>
         <div><b>Hammad Mahmood</b><span>Senior Product Designer · Islamabad</span></div>
       </div>
       <div class="socials">
@@ -1216,7 +1227,7 @@
 <div class="bm" id="bookModal" hidden role="dialog" aria-modal="true" aria-label="Book a 15 minute call">
   <div class="bm-panel">
     <div class="bm-head">
-      <div class="bm-title"><img src="assets/hammad.jpg" alt=""><span>Book a 15 min call</span></div>
+      <div class="bm-title"><img src="assets/hammad-160.webp" alt=""><span>Book a 15 min call</span></div>
       <button type="button" class="bm-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="bm-body">
@@ -1248,9 +1259,10 @@
   function tick(now) {
     const dt = Math.min(now - lastT, 50); lastT = now;
     if (!held && !dragging && !reduce) { angle += dt * 0.012; setAngle(angle); setGlare(50 + Math.sin(angle * Math.PI / 90) * 45); }
-    requestAnimationFrame(tick);
+    if (bSeen) requestAnimationFrame(tick); else bRun = false;
   }
-  requestAnimationFrame(tick);
+  let bSeen = false, bRun = false;   // it only turns while it is on screen, so it costs nothing anywhere else
+  new IntersectionObserver(es => { bSeen = es[es.length - 1].isIntersecting; if (bSeen && !bRun) { bRun = true; lastT = performance.now(); requestAnimationFrame(tick); } }, { rootMargin: '200px 0px' }).observe(bStage);
   bStage.addEventListener('pointerenter', e => { if (e.pointerType === 'touch') return; held = true; snap(); });
   bStage.addEventListener('pointerleave', e => { if (e.pointerType === 'touch') return; held = false; dragging = false; stickers(false); spin.classList.remove('snap'); spin.style.setProperty('--rx', '0deg'); spin.style.setProperty('--ry', '0deg'); });
   badge.addEventListener('pointerdown', e => { dragging = true; moved = 0; startX = e.clientX; startAngle = angle; spin.classList.remove('snap'); stickers(false); badge.setPointerCapture(e.pointerId); });
@@ -1278,7 +1290,9 @@
   // Skill reels: silent loops that only load and play while they are on screen
   if (!reduce && 'IntersectionObserver' in window) {
     const loops = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .25 });
-    document.querySelectorAll('[data-loop]').forEach(v => loops.observe(v));
+    // fetch them a little before you get there, so they are already running when they come into view
+    const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { near.unobserve(e.target); e.target.preload = 'auto'; } }), { rootMargin: '900px 0px' });
+    document.querySelectorAll('[data-loop]').forEach(v => { loops.observe(v); near.observe(v); });
   }
 
   // Click counting: a tiny background request per click (t/book.txt, t/linkedin.txt or t/skill.txt) shows up in Cloudflare's request analytics.
@@ -1307,7 +1321,13 @@
       const watch = new MutationObserver(() => { const f = document.querySelector('#calInline iframe'); if (f) { watch.disconnect(); f.addEventListener('load', () => setTimeout(() => modal.classList.add('ready'), 3500)); } });
       watch.observe(document.getElementById('calInline'), { childList: true, subtree: true });
     };
-    addEventListener('load', () => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(load, { timeout: 2000 }) : load()), 600));
+    // The calendar is heavy, so it stays out of the way of the first seconds. It loads when someone reaches for a booking button,
+    // or by itself once the page has been open 5 seconds and the visitor has stopped scrolling for a moment.
+    document.querySelectorAll('a[href^="https://cal.com/hammad-mahmood"]').forEach(a => ['pointerenter', 'touchstart', 'focus'].forEach(ev => a.addEventListener(ev, load, { once: true, passive: true })));
+    addEventListener('load', () => setTimeout(() => {
+      let still; const rest = () => { clearTimeout(still); if (loaded) return removeEventListener('scroll', rest); still = setTimeout(load, 1200); };
+      addEventListener('scroll', rest, { passive: true }); rest();
+    }, 5000));
 
     // Genie: the panel pours out of the button that opened it and folds back into it on close.
     // It scales from the button's own position, so the motion always heads straight for the button.
@@ -1663,12 +1683,21 @@
     measure(); kick();
   })();
 </script>
-<script src="lab/spider.js?v=41"></script>
+<script>
+  // the footer spider (his drawings and sounds) loads as you get near the footer, not with the page
+  (() => {
+    const foot = document.querySelector('.site-foot'); let on = false;
+    const add = () => { if (on) return; on = true; const j = document.createElement('script'); j.src = 'lab/spider.js?v=41'; document.body.appendChild(j); };
+    if (!('IntersectionObserver' in window)) return add();
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); add(); } }, { rootMargin: '2000px 0px' });
+    io.observe(foot);
+  })();
+</script>
 <script>
   // scroll reveal: sections rise in as you reach them; items in a row follow one after another
   (() => {
     if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const sel = ['.sec-head > *', '.folders > .folder', '.feature', '.bento > .tile', '.notes > .note',
+    const sel = ['.sec-head > *', '.feature', '.bento > .tile', '.notes > .note',
       '.about > div:first-child > .kicker', '.about > div:first-child > h2', '.facts > li', '.ask > .hand', '.ask > h2', '.ask > p', '.frames > .frame'];
     const els = [...document.querySelectorAll(sel.join(','))];
     const io = new IntersectionObserver(list => {
